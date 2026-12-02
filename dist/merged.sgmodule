@@ -1,5 +1,5 @@
 #!name=去广告规则增强版
-#!desc=每日自动合并 | 源 43 | MITM 138 | 脚本 31 | 2026-12-01 08:57:03 UTC
+#!desc=每日自动合并 | 源 43 | MITM 138 | 脚本 31 | 2026-12-02 15:36:49 UTC
 #!category=广告拦截
 #!author=lujundaren
 
@@ -674,7 +674,6 @@ DOMAIN,p2pupdate.gamedl.qq.com,REJECT,extended-matching,pre-matching
 DOMAIN,p2pupgrade.gamedl.qq.com,REJECT,extended-matching,pre-matching
 DOMAIN,p3-be-pack-sign.pglstatp-toutiao.com,REJECT,extended-matching,pre-matching
 DOMAIN,p3-lm.adkwai.com,REJECT,extended-matching,pre-matching
-DOMAIN,p3-tt.byteimg.com,REJECT,extended-matching,pre-matching
 DOMAIN,p4-be-pack-sign.pglstatp-toutiao.com,REJECT,extended-matching,pre-matching
 DOMAIN,p5-be-pack-sign.pglstatp-toutiao.com,REJECT,extended-matching,pre-matching
 DOMAIN,p6-be-pack-sign.pglstatp-toutiao.com,REJECT,extended-matching,pre-matching
