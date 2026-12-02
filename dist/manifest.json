@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-02 20:21:38 UTC",
+  "generated": "2026-12-02 20:27:19 UTC",
   "sources_ok": 43,
   "sources_total": 43,
   "mitm_hosts": [
@@ -130,7 +130,6 @@
     "acs.m.goofish.com",
     "g-acs.m.goofish.com",
     "sh-gateway.shihuo.cn",
-    "static.shihuocdn.cn",
     "*.googlevideo.com",
     "www.youtube.com",
     "s.youtube.com",

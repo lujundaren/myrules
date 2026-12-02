@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-02 20:21:38 UTC",
+  "updated": "2026-12-02 20:27:19 UTC",
   "source_hashes": {
     "https://raw.githubusercontent.com/TG-Twilight/AWAvenue-Ads-Rule/main/Filters/AWAvenue-Ads-Rule-Shadowrocket.module": "ba0f3db7d99d6475757bedb46eb6ec4346c75c23011f5e14d3166a15d945245f",
     "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Shadowrocket/module/split/partW/WeChatOfficialAccount.srmodule": "1ad6c23887d9a409c49ff571404fdd0a0df714f82aedf677cbc9a2070463ea71",
@@ -38,7 +38,7 @@
     "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Shadowrocket/module/split/partT/Taobao.srmodule": "35d7ca55a5040522089de6c595146875458c7ed67ea1d03be7d523b36990d3bd",
     "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Shadowrocket/module/split/partP/Pinduoduo.srmodule": "ac13f58859201f06080ebf29514dc18a5575f1b2e22c64cd556406ba854bbcaa",
     "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Shadowrocket/module/split/partX/XianYu.srmodule": "9238816bbf105f0aff1ee1c1c0660fac0a79c6ac2d9c7109576cbe87b75389ac",
-    "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Shadowrocket/module/split/partS/ShiHuo.srmodule": "fc0b09f75fb4af567480f6f9ea0f7ff1d8686f1df8712d0abb208f747cc49ed2",
+    "modules/ShiHuo.sgmodule": "a1d9ce585460592eb295984ed091be1c1888479da760391246e7d0c3d73e8314",
     "modules/YouTubeAd.sgmodule": "02d1867c2069ffd6e8224891cd1e5d2289b4ab65db4e20fea19502c8fc659933",
     "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Shadowrocket/module/XWebAds.srmodule": "68077ee93752276ea318dd0bf11ee7732821efce13bddb895e11bd487b188850",
     "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Shadowrocket/module/split/partR/Reddit.srmodule": "4c90c1f8907d9565d1f1e39209d0beb6cac59b6a046e583c12ac68c1e7c511e7",
@@ -206,7 +206,6 @@
     "acs.m.goofish.com",
     "g-acs.m.goofish.com",
     "sh-gateway.shihuo.cn",
-    "static.shihuocdn.cn",
     "*.googlevideo.com",
     "www.youtube.com",
     "s.youtube.com",
