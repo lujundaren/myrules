@@ -136,6 +136,8 @@ if (body) {
         delete obj.data.activity_banner_info;
         delete obj.data.cm;
         delete obj.data.cm_config;
+        delete obj.data.cm_under_player;
+        delete obj.data.cm_ipad;
         delete obj.data.special_cell;
         delete obj.data.elec; // 充电鸣谢与带货打赏
         delete obj.data.tag_info; // 商业导购标签
