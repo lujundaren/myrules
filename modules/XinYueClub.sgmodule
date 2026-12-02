@@ -1,43 +1,19 @@
 #!name=心悦俱乐部去广告
-#!desc=移除心悦俱乐部开屏闪屏广告、第三方聚合广告SDK(倍孜/ADBiding/1RTB/ADN-Plus)、首页活动弹窗及Doraon素材预下载
+#!desc=过滤开屏、首页广告弹窗和广告 SDK，保留 G 分签到、活动页面与业务素材。
 #!author=Cuttlefish, blackmatrix7, lujundaren
 #!category=去广告
 
 [Rule]
-# 1. 阻断 HTTP/3 (QUIC/UDP 443)，逼迫 App 回退至 TCP 以便 HTTPS 解密与重写生效
-AND,((PROTOCOL,UDP),(DEST-PORT,443),(DOMAIN-SUFFIX,xinyue.qq.com)),REJECT
-AND,((PROTOCOL,UDP),(DEST-PORT,443),(DOMAIN-SUFFIX,gdt.qq.com)),REJECT
-AND,((PROTOCOL,UDP),(DEST-PORT,443),(DOMAIN-SUFFIX,gtimg.com)),REJECT
-AND,((PROTOCOL,UDP),(DEST-PORT,443),(DOMAIN-SUFFIX,gtimg.cn)),REJECT
-
-# 2. 拦截腾讯 HTTPDNS 解析（防止后台借由 IP 直连绕过域名拦截静默预下载开屏广告）
-DOMAIN,httpdns.pro.qq.com,REJECT
-DOMAIN,httpdns.c.qq.com,REJECT
-DOMAIN,httpdns.gdt.qq.com,REJECT
-DOMAIN-SUFFIX,httpdns.pro,REJECT
-IP-CIDR,119.29.29.29/32,REJECT,no-resolve
-IP-CIDR,119.29.29.98/32,REJECT,no-resolve
-IP-CIDR,119.29.29.99/32,REJECT,no-resolve
-IP-CIDR,182.254.116.0/24,REJECT,no-resolve
-IP-CIDR,182.254.118.0/24,REJECT,no-resolve
-
-# 3. 拦截心悦俱乐部开屏核心聚合广告 SDK (倍孜 BeiZi / ADBiding / ADN-Plus / 1RTB / 热云 SolarEngine)
+# 第三方广告 SDK 与独立广告素材域名
 DOMAIN-SUFFIX,beizi.biz,REJECT
 DOMAIN-SUFFIX,beiziglobal.com,REJECT
 DOMAIN-SUFFIX,beizi.net,REJECT
 DOMAIN-SUFFIX,adbiding.com,REJECT
 DOMAIN-SUFFIX,adn-plus.com.cn,REJECT
 DOMAIN-SUFFIX,adn-plus.cn,REJECT
-DOMAIN-SUFFIX,solar-engine.com,REJECT
 DOMAIN-SUFFIX,1rtb.net,REJECT
 DOMAIN-SUFFIX,1rtb.com,REJECT
-
-# 4. 拦截心悦自研活动弹窗素材 CDN
-DOMAIN,doraon.image.xinyue.qq.com,REJECT
-
-# 5. 拦截腾讯优量汇广告联盟 (GDT SDK) 与开屏分发域名
 DOMAIN-SUFFIX,gdt.qq.com,REJECT
-DOMAIN-SUFFIX,gdtimg.com,REJECT
 DOMAIN-SUFFIX,adsmind.gdtimg.com,REJECT
 DOMAIN-SUFFIX,adsmind.ugdtimg.com,REJECT
 DOMAIN-SUFFIX,qzs.gdtimg.com,REJECT
@@ -47,35 +23,12 @@ DOMAIN,tangram.e.qq.com,REJECT
 DOMAIN,sdkreport.e.qq.com,REJECT
 
 [URL Rewrite]
-# 1. 腾讯 HTTPDNS 接口拦截
-^https?:\/\/119\.29\.29\.29\/d - reject
-^https?:\/\/httpdns.*\.qq\.com\/ - reject
-
-# 2. 心悦开屏闪屏与弹窗接口（全合规标准正则，精准拦截广告与弹窗，保留正常业务接口）
-^https?:\/\/.*xinyue\.qq\.com\/xyapi\..*(?:[pP]op[fF]lash|[sS]plash|[fF]lash|[bB]anner|[aA]dvertise|[aA]d|[sS]tartup|[lL]aunch|[sS]creen) - reject-200
-^https?:\/\/.*xinyue\.qq\.com\/.*(?:[sS]plash|[pP]opup|[aA]dlink|[aA]dvert) - reject-200
-^https?:\/\/bgw\.xinyue\.qq\.com\/xyapi\.PageService\/(?:GetIndexPopFlash|GetIndexSplash|GetFlashScreen|GetPopFlash|GetSplash|GetPopup|GetAd) - reject-200
-^https?:\/\/bgw\.xinyue\.qq\.com\/xyapi\.(?:AdService|BannerService|PopupService)\/ - reject-200
-
-# 3. 腾讯游戏社区与心悦 WeLink 广告下发接口
-^https?:\/\/.*game\.qq\.com\/.*_service=welink\.ad - reject-200
-^https?:\/\/djcapp\.game\.qq\.com\/daoju\/igw\/main\/\?_service=welink - reject-200
-
-# 4. 闪屏、弹窗与活动静态素材预下载 (Doraon / xyadmin banner / gtimg)
-^https?:\/\/doraon\.image\.xinyue\.qq\.com\/ - reject-200
-^https?:\/\/image\.xinyue\.qq\.com\/xyadmin\/.*(?:[bB]anner|[aA]d|[pP]opup) - reject-200
-^https?:\/\/game\.gtimg\.cn\/images\/tgclub\/.*(?:splash|flash|popup|ad) - reject-200
-^https?:\/\/.*gtimg\.(?:com|cn)\/.*(?:splash|popflash) - reject-200
-^https?:\/\/splashqqlive\.gtimg\.com - reject-200
-
-# 5. 优量汇 (GDT) 广告请求与日志
-^https?:\/\/.*\.gdt\.qq\.com\/ - reject-200
-^https?:\/\/.*\.gdtimg\.com\/ - reject-200
+# 道聚城网关服务由查询参数分流，只拦截 welink.ad
+^https?:\/\/djcapp\.game\.qq\.com\/daoju\/igw\/main\/?\?(?:[^&#]*&)*_service=welink\.ad(?:&[^#]*)?$ - reject-200
 
 [Map Local]
-# 兜底：返回标准合法空 JSON 响应 {"result":0,"msg":"ok","data":{}}，防止 App 报错降级展示本地旧缓存
-^https?:\/\/bgw\.xinyue\.qq\.com\/xyapi\.PageService\/(?:GetIndexPopFlash|GetIndexSplash|GetFlashScreen|GetPopFlash|GetSplash|GetPopup|GetAd) data-type=text data="{\"result\":0,\"msg\":\"ok\",\"data\":{}}" status-code=200 header="Content-Type:application/json"
-^https?:\/\/bgw\.xinyue\.qq\.com\/xyapi\.(?:AdService|BannerService|PopupService)\/ data-type=text data="{\"result\":0,\"msg\":\"ok\",\"data\":{}}" status-code=200 header="Content-Type:application/json"
+# 广告方法按完整路径匹配，保持原有空 JSON 响应。
+^https?:\/\/bgw\.xinyue\.qq\.com\/xyapi\.PageService\/(?:GetIndexPopFlash|GetIndexSplash|GetFlashScreen|GetPopFlash|GetSplash|GetAd)(?:\?[^#]*)?$ data-type=text data="{\"result\":0,\"msg\":\"ok\",\"data\":{}}" status-code=200 header="Content-Type:application/json"
 
 [MITM]
-hostname = %APPEND% bgw.xinyue.qq.com, *.xinyue.qq.com, xinyue.qq.com, djcapp.game.qq.com, *.gdt.qq.com, 119.29.29.29
+hostname = %APPEND% bgw.xinyue.qq.com, djcapp.game.qq.com
