@@ -151,8 +151,8 @@ https://raw.githubusercontent.com/fmz200/wool_scripts/main/Shadowrocket/module/s
 # 闲鱼 (XianYu)：首页穿插广告、商品瀑布流中的推广商品过滤
 https://raw.githubusercontent.com/fmz200/wool_scripts/main/Shadowrocket/module/split/partX/XianYu.srmodule
 
-# 识货 (ShiHuo)：开屏全屏广告、商品列表推广标签净化
-https://raw.githubusercontent.com/fmz200/wool_scripts/main/Shadowrocket/module/split/partS/ShiHuo.srmodule
+# 识货 (ShiHuo)：仅拦截开屏与首页独立广告接口，保留商品详情图和列表
+modules/ShiHuo.sgmodule
 
 
 # ----------------- 8. 常用国际流行应用 -----------------

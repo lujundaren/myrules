@@ -1,0 +1,11 @@
+#!name=识货 · 个人版
+#!desc=仅拦截识货开屏与首页独立广告接口，保留商品详情图和列表。
+#!author=奶思, lujundaren
+#!category=去广告
+
+[URL Rewrite]
+# 开屏及首页广告接口
+^https?:\/\/sh-gateway\.shihuo\.cn\/v[0-9]+\/services\/sh-adapi\/home\/(screen|ad)\/?(?:\?[^#]*)?$ - reject
+
+[MITM]
+hostname = %APPEND% sh-gateway.shihuo.cn
