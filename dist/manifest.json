@@ -1,7 +1,7 @@
 {
-  "generated": "2026-12-03 21:13:25 UTC",
-  "sources_ok": 43,
-  "sources_total": 43,
+  "generated": "2026-12-03 21:19:36 UTC",
+  "sources_ok": 45,
+  "sources_total": 45,
   "mitm_hosts": [
     "-i.vip.iqiyi.com",
     "-redirector*.googlevideo.com",
@@ -61,8 +61,10 @@
     "mobile-pic.cache.iciba.com",
     "api.club.lenovo.cn",
     "oxadmin.cp.com.cn",
+    "aweme.snssdk.com",
+    "api*-normal*.amemv.com",
+    "api*-core*.amemv.com",
     "*.pstatp.com",
-    "amemv.com",
     "musical.com",
     "snssdk.com",
     "tiktokv.com",
@@ -109,6 +111,7 @@
     "wmapi.meituan.com",
     "alita.waimai.meituan.com",
     "portal-portm.meituan.com",
+    "api.mcd.cn",
     "elemecdn.com",
     "nr-op.elemecdn.com",
     "g.alicdn.com",
@@ -120,7 +123,6 @@
     "ads.zhinengxiyifang.cn",
     "api.m.jd.com",
     "guide-acs.m.taobao.com",
-    "poplayer.template.alibaba.com",
     "api.pinduoduo.com",
     "api.yangkeduo.com",
     "mobile.yangkeduo.com",
@@ -157,6 +159,10 @@
     },
     {
       "url": "https://raw.githubusercontent.com/lujundaren/myrules/main/scripts/bilibili.protobuf.response.js",
+      "host": "raw.githubusercontent.com"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/lujundaren/myrules/main/scripts/xiaohongshu-ads.js",
       "host": "raw.githubusercontent.com"
     },
     {
@@ -200,6 +206,10 @@
       "host": "raw.githubusercontent.com"
     },
     {
+      "url": "https://raw.githubusercontent.com/lujundaren/myrules/main/scripts/douyin.js",
+      "host": "raw.githubusercontent.com"
+    },
+    {
       "url": "https://raw.githubusercontent.com/Keywos/rule/main/script/wy/js/wyres.js",
       "host": "raw.githubusercontent.com"
     },
@@ -236,7 +246,11 @@
       "host": "raw.githubusercontent.com"
     },
     {
-      "url": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/myBlockAds.js",
+      "url": "https://raw.githubusercontent.com/lujundaren/myrules/main/scripts/taobao-splash.js",
+      "host": "raw.githubusercontent.com"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/lujundaren/myrules/main/scripts/pinduoduo.js",
       "host": "raw.githubusercontent.com"
     },
     {
