@@ -1,0 +1,16 @@
+#!name=拼多多去广告
+#!desc=过滤开屏、全局营销弹窗和搜索热词，保留首页、商品及任务入口。
+#!category=去广告
+
+# https://github.com/zirawell/R-Store
+# https://github.com/fmz200/wool_scripts/blob/main/Shadowrocket/module/split/partP/Pinduoduo.srmodule
+[URL Rewrite]
+^https?:\/\/api\.(?:pinduoduo|yangkeduo)\.com\/api\/cappuccino\/splash(?:[/?]|$) - reject-dict
+^https?:\/\/api\.pinduoduo\.com\/api\/(?:aquarius\/hungary\/global\/app_popup|flow\/hungary\/window\/global)(?:[/?]|$) - reject-dict
+^https?:\/\/api\.pinduoduo\.com\/search_hotquery(?:[/?]|$) - reject-dict
+
+[Script]
+Pinduoduo.WaybillAds = type=http-response,pattern=^https?:\/\/mobile\.yangkeduo\.com\/proxy\/api\/api\/express\/post\/waybill\/red_packet\/goods_list(?:\?[^#]*)?$,requires-body=1,max-size=0,timeout=5,script-path=https://raw.githubusercontent.com/lujundaren/myrules/main/scripts/pinduoduo.js
+
+[MITM]
+hostname = %APPEND% api.pinduoduo.com, api.yangkeduo.com, mobile.yangkeduo.com

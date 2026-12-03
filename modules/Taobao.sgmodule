@@ -1,0 +1,16 @@
+#!name=淘宝开屏与弹窗广告过滤
+#!desc=处理明确的开屏配置和淘宝自有弹层配置，保留任务跳转、广告播放和奖励回调。
+#!category=去广告
+
+# https://github.com/zirawell/R-Store
+# https://github.com/Reukix/ukix/blob/main/Script/Taobao.sgmodule
+[URL Rewrite]
+^https?:\/\/acs\.m\.taobao\.com\/gw\/mtop\.etao\.noah\.query\/(?:[^#]*[/?&=])?tao_splash(?:[/?&#]|$) - reject-dict
+
+^https?:\/\/guide-acs\.m\.taobao\.com\/gw\/mtop\.taobao\.wireless\.home\.newface\.awesome\.get(?:[/?]|$) - reject-dict
+
+[Script]
+Taobao.Splash = type=http-response,pattern=^https?:\/\/guide-acs\.m\.taobao\.com\/gw\/mtop\.taobao\.wireless\.home\.splash\.awesome\.get(?:[/?]|$),requires-body=1,max-size=0,timeout=5,script-path=https://raw.githubusercontent.com/lujundaren/myrules/main/scripts/taobao-splash.js
+
+[MITM]
+hostname = %APPEND% acs.m.taobao.com, guide-acs.m.taobao.com

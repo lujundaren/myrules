@@ -1,0 +1,15 @@
+#!name=抖音去广告
+#!desc=拦截抖音独立广告接口，过滤推荐流中明确标记的广告。
+#!category=去广告
+
+# 独立广告路径参考 fmz200 字节跳动模块及 douyin-lite。
+# https://github.com/fmz200/wool_scripts/blob/main/Shadowrocket/module/split/partZ/ByteDance.srmodule
+# https://github.com/k6nfmm7dbr-commits/douyin-lite
+[URL Rewrite]
+^https?:\/\/(?:aweme\.snssdk\.com|api[0-9]+-(?:normal|core)[\w-]*\.amemv\.com)\/(?:aweme\/v\d+\/ad|api\/ad)(?:[/?]|$) - reject-dict
+
+[Script]
+Douyin.Feed = type=http-response,pattern=^https?:\/\/(?:aweme\.snssdk\.com|api[0-9]+-(?:normal|core)[\w-]*\.amemv\.com)\/aweme\/v[12]\/feed\/?(?:\?[^#]*)?$,requires-body=1,max-size=0,timeout=5,script-path=https://raw.githubusercontent.com/lujundaren/myrules/main/scripts/douyin.js
+
+[MITM]
+hostname = %APPEND% aweme.snssdk.com, api*-normal*.amemv.com, api*-core*.amemv.com

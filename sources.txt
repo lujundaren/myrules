@@ -16,7 +16,7 @@
 # 可莉生态高频应用与小程序去广告补充：补齐微信小程序、番茄小说、喜马拉雅、全民K歌、Soul、彩云天气、叮咚买菜、七猫、快看等
 #modules/Kelee_Enhance.sgmodule
 
-# 秋风 AWAvenue 本地兼容版：保留通用广告拦截，放行微信小程序界面资源 wxa.wxs.qq.com
+# 秋风 AWAvenue 本地兼容版：通用广告拦截，放行微信界面和淘宝互动小程序资源
 modules/AWAvenue_WeChat.sgmodule
 
 
@@ -46,8 +46,8 @@ https://raw.githubusercontent.com/fmz200/wool_scripts/main/Shadowrocket/module/s
 # 哔哩哔哩 (Bilibili)：完整保留原版页面元素与TAB设定，补全视频暂停广告、详情页横幅与搜索推广视频拦截
 modules/Bilibili.sgmodule
 
-# 小红书 (Xiaohongshu)：瀑布流商业推广笔记、开屏广告净化
-https://raw.githubusercontent.com/fmz200/wool_scripts/main/Shadowrocket/module/split/partX/Xiaohongshu.srmodule
+# 小红书：过滤开屏、推广弹窗与明确标记的赞助笔记
+modules/Xiaohongshu.sgmodule
 
 # 知乎 (Zhihu)：信息流商业推广、推荐列表穿插广告过滤
 https://raw.githubusercontent.com/fmz200/wool_scripts/main/Shadowrocket/module/split/partZ/Zhihu.srmodule
@@ -78,8 +78,11 @@ https://raw.githubusercontent.com/fmz200/wool_scripts/main/Shadowrocket/module/s
 
 
 # ----------------- 5. 影音媒体与视听娱乐 -----------------
-# 抖音 / 字节跳动 (ByteDance)：开屏广告、信息流推广与数据埋点上报拦截
-https://raw.githubusercontent.com/fmz200/wool_scripts/main/Shadowrocket/module/split/partZ/ByteDance.srmodule
+# 抖音：过滤独立广告接口和推荐流中的明确广告标记
+modules/Douyin.sgmodule
+
+# 字节跳动：通用广告域名与其他产品过滤
+modules/ByteDance.sgmodule
 
 # 网易云音乐 (NetEaseCloudMusic)：开屏广告、播放器界面广告、播客推广过滤
 https://raw.githubusercontent.com/fmz200/wool_scripts/main/Shadowrocket/module/split/partW/NetEaseCloudMusic.srmodule
@@ -119,6 +122,9 @@ modules/MojiWeather.sgmodule
 # 美团 (Meituan)：开屏广告、首页浮标与运营推广弹窗过滤
 modules/Meituan.sgmodule
 
+# 麦当劳：过滤中国大陆 App 开屏和首页营销弹窗
+modules/McDonalds.sgmodule
+
 # 淘宝闪购（原饿了么）：过滤开屏配置、推广弹窗、广告曝光和首页悬浮推广
 modules/TaobaoFlash.sgmodule
 
@@ -139,14 +145,16 @@ https://raw.githubusercontent.com/fmz200/wool_scripts/main/Shadowrocket/module/s
 
 
 # ----------------- 7. 电商购物与二手闲置 -----------------
-# 京东 (JD)：开屏广告、首页推广横幅、浮标及我的页面精简（保留商品搜索与下单，不影响正常使用）
+# 京东：过滤开屏、推广素材和页面浮层，保留商品推荐、订单及任务入口
 modules/JD.sgmodule
 
-# 淘宝 (Taobao)：开屏动画、首页活动弹窗浮层去除
-https://raw.githubusercontent.com/fmz200/wool_scripts/main/Shadowrocket/module/split/partT/Taobao.srmodule
+# 淘宝：过滤独立开屏配置及首页弹层，给支付宝任务跳转与激励广告留出通路
+modules/Taobao.sgmodule
 
-# 拼多多 (Pinduoduo)：开屏广告、大促全屏红包弹窗与浮标去除
-https://raw.githubusercontent.com/fmz200/wool_scripts/main/Shadowrocket/module/split/partP/Pinduoduo.srmodule
+# 支付宝任务兼容：暂不拦截广告网关和通用弹层，保留蚂蚁任务跳转、激励广告及回调。
+
+# 拼多多：过滤开屏、全局营销弹窗、搜索热词及物流页商品推广
+modules/Pinduoduo.sgmodule
 
 # 闲鱼 (XianYu)：首页穿插广告、商品瀑布流中的推广商品过滤
 https://raw.githubusercontent.com/fmz200/wool_scripts/main/Shadowrocket/module/split/partX/XianYu.srmodule

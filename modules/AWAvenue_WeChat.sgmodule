@@ -477,7 +477,6 @@ DOMAIN,hw-ot-ad.a.yximgs.com,REJECT,extended-matching,pre-matching
 DOMAIN,hw-p2p-pull.video-voip.com,REJECT,extended-matching,pre-matching
 DOMAIN,hw-p2p.pull.yximgs.com,REJECT,extended-matching,pre-matching
 DOMAIN,hwpub-s01-drcn.cloud.dbankcloud.cn,REJECT,extended-matching,pre-matching
-DOMAIN,hybrid.miniapp.taobao.com,REJECT,extended-matching,pre-matching
 DOMAIN,hye.comp.360os.com,REJECT,extended-matching,pre-matching
 DOMAIN,hyt.comp.360os.com,REJECT,extended-matching,pre-matching
 DOMAIN,i.l-new.inmobicdn.net,REJECT,extended-matching,pre-matching

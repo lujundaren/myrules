@@ -1,0 +1,11 @@
+#!name=麦当劳去广告
+#!desc=过滤中国大陆 App 的开屏及首页营销弹窗。
+#!category=去广告
+
+# https://github.com/zirawell/R-Store
+# https://github.com/fmz200/wool_scripts/blob/main/Shadowrocket/module/split/partM/McDonalds.srmodule
+[Map Local]
+^https?:\/\/api\.mcd\.cn\/bff\/portal\/(?:home\/splash|richpop)(?:\?[^#]*)?$ data-type=text data="" status-code=200
+
+[MITM]
+hostname = %APPEND% api.mcd.cn
