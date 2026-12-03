@@ -1,5 +1,5 @@
 #!name=去广告规则增强版
-#!desc=每日自动合并 | 源 43 | MITM 133 | 脚本 31 | 2026-12-03 20:49:00 UTC
+#!desc=每日自动合并 | 源 43 | MITM 134 | 脚本 32 | 2026-12-03 21:13:25 UTC
 #!category=广告拦截
 #!author=lujundaren
 
@@ -1321,11 +1321,8 @@ DOMAIN,analytics.meituan.net,REJECT
 DOMAIN,dreport.meituan.net,REJECT
 DOMAIN,d.meituan.net,REJECT
 DOMAIN-SUFFIX,analytics.meituan.net,REJECT
-DOMAIN-SUFFIX,app-monitor.ele.me,REJECT
-DOMAIN-SUFFIX,client-api.ele.me,REJECT
-DOMAIN-SUFFIX,grand.ele.me,REJECT
-DOMAIN-SUFFIX,mobile-pubt.ele.me,REJECT
-DOMAIN-SUFFIX,newton-api.ele.me,REJECT
+DOMAIN,app-monitor.ele.me,REJECT
+DOMAIN,h-adashx.ut.ele.me,REJECT
 URL-REGEX,^http:\/\/\w{32}\.jddebug\.com\/diagnose\?,REJECT
 DOMAIN-SUFFIX,apoll.m.taobao.com,REJECT
 DOMAIN-SUFFIX,h-adashx.ut.taobao.com,REJECT
@@ -1432,12 +1429,12 @@ AND,((DOMAIN,youtubei.googleapis.com), (PROTOCOL,UDP)),REJECT
 ^https?:\/\/wmapi\.meituan\.com\/api\/v\d+\/loadInfo - reject-200
 ^https?:\/\/alita\.waimai\.meituan\.com\/alita\/ad\/ - reject-200
 ^https?:\/\/portal-portm\.meituan\.com\/ad\/ - reject-200
-^https?:\/\/elemecdn\.com\/.+\/sitemap - reject-200
-^https?:\/\/fuss10\.elemecdn\.com\/.+\/w\/640\/h\/\d{3,4} - reject-200
-^https?:\/\/fuss10\.elemecdn\.com\/.+\/w\/750\/h\/\d{3,4} - reject-200
-^https?:\/\/cube\.elemecdn\.com\/[\w\/]+\.jpeg\?x-oss-process=image\/resize - reject-200
-^https?:\/\/cube\.elemecdn\.com\/\w\/\w{2}\/\w+mp4\.mp4\? - reject-200
-^https?:\/\/(nr-op|cube)\.elemecdn\.com\/.+\.jpeg\?x-oss-process=image\/resize - reject-200
+^https?:\/\/elemecdn\.com\/(?:[^/?#]+\/)+sitemap(?:\?[^#]*)?$ - reject-200
+^https?:\/\/nr-op\.elemecdn\.com\/eleme\/transformer\/templates\/\w_eleme_home_yolo_popup(?:[/?#]|\.(?:js|json|zip)(?:[?#]|$)|$) - reject
+^https?:\/\/g\.alicdn\.com\/TBTakeout\/et-store\/(?:\d+(?:\.\d+)*\/)?weex\/store-brand-popup(?:[/?#]|\.(?:js|json|weex)(?:[?#]|$)|$) - reject-dict
+^https?:\/\/(?:shopping\.ele\.me\/(?:gw|h5)|acs\.m\.taobao\.com\/gw)\/mtop\.o2o\.ad\.exposure\.get(?:[/?#]|$) - reject-dict
+^https?:\/\/(?:waimai-guide\.ele\.me\/(?:gw|h5)|acs\.m\.taobao\.com\/gw)\/mtop\.alsc\.interact\.content\.homepage\.float(?:[/?#]|$) - reject-dict
+^https?:\/\/waimai-guide\.ele\.me\/h5\/mtop\.alsc\.eleme\.homepage\.miniapp\.popup(?:[/?#]|$) - reject-dict
 ^https?:\/\/api-marketing\.zhinengxiyifang\.cn\/api\/v2\/cloudcode\/wechat\/bid - reject
 ^https?:\/\/adsoss\.zhinengxiyifang\.cn\/ads - reject
 ^https:\/\/api\.m\.jd\.com\/client\.action\?functionId=(searchBoxWord|stationPullService|uniformRecommend[06]) reject-dict
@@ -1539,7 +1536,6 @@ https?:\/\/(ipv4|interface\d?)\.music\.163.com\/e?api\/ad data-type=text data="{
 ^https?:\/\/ss0\.bdstatic\.com/.+?_\d{3}_\d{4}\.jpg data-type=text data=" "
 ^https?:\/\/gss0\.bdstatic\.com\/.+?\/static\/wiseindex\/img\/bd_red_packet\.png data-type=tiny-gif
 ^https?:\/\/hd\.xiaojukeji\.com\/d data-type=text data="{}" header="Content-Type:application/json"
-^https?:\/\/fuss10\.elemecdn\.com\/.+?\.mp4 data-type=tiny-gif status-code=200
 ^https?:\/\/ads\.zhinengxiyifang\.cn\/api\/v1\.1\/ads\/* data-type=text data=" "
 ^https?:\/\/acs\.m\.taobao\.com\/gw\/mtop\.alibaba\.advertisementservice\.getadv data-type=text data="{}" header="Content-Type:application/json"
 ^https?:\/\/acs\.m\.taobao\.com\/gw\/mtop\.alimama\.etao\.config\.query\/.+?etao_advertise data-type=text data="{}" header="Content-Type:application/json"
@@ -1673,6 +1669,7 @@ NetEaseCloudMusic_foll = type=http-response, pattern=^https?:\/\/(ipv4|interface
 12306 = type=http-request, pattern=^https?:\/\/ad\.12306\.cn\/ad\/ser\/getAdList, script-path=https://raw.githubusercontent.com/kokoryh/Script/master/js/12306.js, requires-body=true, timeout=60
 航旅纵横 = type=http-response, pattern=^http?:\/\/(114\.115\.217\.129)|(home\.umetrip\.com)\/gateway\/api\/umetrip\/native$, script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/umetrip/umetrip_ads.js, requires-body=true, timeout=60
 moji_my_page = type=http-response,pattern=^https?:\/\/.*api\.moji\.com\/json\/entrance\/list,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/lujundaren/myrules/main/scripts/moji.js
+TaobaoFlash.Homepage = type=http-response,pattern=^https?:\/\/(?:waimai-guide\.ele\.me\/(?:gw|h5)|acs\.m\.taobao\.com\/gw)\/mtop\.alsc\.eleme\.miniapp\.homepage(?:[/?#]|$),requires-body=1,max-size=0,timeout=5,script-path=https://raw.githubusercontent.com/lujundaren/myrules/main/scripts/taobao-flash.js
 jd_remove_ads = type=http-response,pattern=^https:\/\/api\.m\.jd\.com\/client\.action\?functionId=(deliverLayer|getTabHomeInfo|myOrderInfo|orderTrackBusiness|personinfoBusiness|start|welcomeHome),requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/lujundaren/myrules/main/scripts/jd.js
 淘宝 = type=http-response, pattern=^https?:\/\/guide-acs\.m\.taobao\.com\/gw\/mtop\.taobao\.(cloudvideo\.video\.query|wireless\.home\.splash\.awesome\.get), script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/myBlockAds.js, requires-body=true, timeout=60
 淘宝 = type=http-response, pattern=^https?:\/\/poplayer\.template\.alibaba\.com\/\w+\.json, script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/myBlockAds.js, requires-body=true, timeout=60
@@ -1694,4 +1691,4 @@ Protobuf = type=http-response, pattern=^https:\/\/(?:\w+-spclient|spclient\.wg)\
 
 [MITM]
 h2 = true
-hostname = %APPEND% -i.vip.iqiyi.com, -redirector*.googlevideo.com, mp.weixin.qq.com, weixin110.qq.com, security.wechat.com, us.l.qq.com, y.gtimg.cn, music.y.qq.com, bgw.xinyue.qq.com, djcapp.game.qq.com, www.binance.info, www.yingwangtech.net, www.binance.com, grpc.biliapi.net, app.bilibili.com, app.biliapi.net, app.biliapi.com, api.bilibili.com, api.biliapi.net, api.biliapi.com, api.live.bilibili.com, line3-h5-mobile-api.biligame.com, miniapp.bilibili.com, edith.xiaohongshu.com, www.xiaohongshu.com, ci.xiaohongshu.com, rec.xiaohongshu.com, so.xiaohongshu.com, edith.rnote.com, www.rnote.com, ci.rnote.com, so.rnote.com, rec.rnote.com, api.zhihu.com, www.zhihu.com, appcloud2.zhihu.com, m-cloud.zhihu.com, zhuanlan.zhihu.com, link.zhihu.com, *.weibo.cn, *.weibo.com, weibo.com, api.douban.com, api.coolapk.com, www.coolapk.com, open-cms-api.uc.cn, open-cms-api.quark.cn, pan.baidu.com, ndstatic.cdn.bcebos.com, staticsns.cdn.bcebos.com, issuecdn.baidupcs.com, update.pan.baidu.com, fc-video.cdn.bcebos.com, rp.hpplay.cn, ios.wps.cn, mobile-pic.cache.iciba.com, api.club.lenovo.cn, oxadmin.cp.com.cn, *.pstatp.com, amemv.com, musical.com, snssdk.com, tiktokv.com, dsp.toutiao.com, ipv4.music.163.com, interface.music.163.com, interface3.music.163.com, interface9.music.163.com, *.iqiyi.com, acs.youku.com, push.m.youku.com, un-acs.youku.com, *.mgtv.com, m*.amap.com, optimus-ads.amap.com, amap-aos-info-nogw.amap.com, dss0.bdstatic.com, tb1.bdstatic.com, tb2.bdstatic.com, ss0.bdstatic.com, gss0.bdstatic.com, newclient.map.baidu.com, res.xiaojukeji.com, common.diditaxi.com.cn, hd.xiaojukeji.com, freight.xiaojukeji.com, daijia.kuaidadi.com, ct.xiaojukeji.com, conf.diditaxi.com.cn, ad.12306.cn, gab.122.gov.cn, home.umetrip.com, discardrp.umetrip.com, startup.umetrip.com, oss.umetrip.com, *.api.moji.com, fcard.api.moji.com, vdo.api.moji.com, sns.api.moji.com, mme.api.moji.com, psnlz.api.moji.com, adlaunch.moji.com, tnc*.zijieapi.com, wmapi.meituan.com, alita.waimai.meituan.com, portal-portm.meituan.com, elemecdn.com, fuss10.elemecdn.com, cube.elemecdn.com, nr-op.elemecdn.com, api-marketing.zhinengxiyifang.cn, adsoss.zhinengxiyifang.cn, ads.zhinengxiyifang.cn, api.m.jd.com, acs.m.taobao.com, guide-acs.m.taobao.com, poplayer.template.alibaba.com, api.pinduoduo.com, api.yangkeduo.com, mobile.yangkeduo.com, acs.m.goofish.com, g-acs.m.goofish.com, sh-gateway.shihuo.cn, *.googlevideo.com, www.youtube.com, s.youtube.com, youtubei.googleapis.com, x.com, gql.reddit.com, gql-fed.reddit.com, *.tiktokv.com, *-spclient.spotify.com, spclient.wg.spotify.com
+hostname = %APPEND% -i.vip.iqiyi.com, -redirector*.googlevideo.com, mp.weixin.qq.com, weixin110.qq.com, security.wechat.com, us.l.qq.com, y.gtimg.cn, music.y.qq.com, bgw.xinyue.qq.com, djcapp.game.qq.com, www.binance.info, www.yingwangtech.net, www.binance.com, grpc.biliapi.net, app.bilibili.com, app.biliapi.net, app.biliapi.com, api.bilibili.com, api.biliapi.net, api.biliapi.com, api.live.bilibili.com, line3-h5-mobile-api.biligame.com, miniapp.bilibili.com, edith.xiaohongshu.com, www.xiaohongshu.com, ci.xiaohongshu.com, rec.xiaohongshu.com, so.xiaohongshu.com, edith.rnote.com, www.rnote.com, ci.rnote.com, so.rnote.com, rec.rnote.com, api.zhihu.com, www.zhihu.com, appcloud2.zhihu.com, m-cloud.zhihu.com, zhuanlan.zhihu.com, link.zhihu.com, *.weibo.cn, *.weibo.com, weibo.com, api.douban.com, api.coolapk.com, www.coolapk.com, open-cms-api.uc.cn, open-cms-api.quark.cn, pan.baidu.com, ndstatic.cdn.bcebos.com, staticsns.cdn.bcebos.com, issuecdn.baidupcs.com, update.pan.baidu.com, fc-video.cdn.bcebos.com, rp.hpplay.cn, ios.wps.cn, mobile-pic.cache.iciba.com, api.club.lenovo.cn, oxadmin.cp.com.cn, *.pstatp.com, amemv.com, musical.com, snssdk.com, tiktokv.com, dsp.toutiao.com, ipv4.music.163.com, interface.music.163.com, interface3.music.163.com, interface9.music.163.com, *.iqiyi.com, acs.youku.com, push.m.youku.com, un-acs.youku.com, *.mgtv.com, m*.amap.com, optimus-ads.amap.com, amap-aos-info-nogw.amap.com, dss0.bdstatic.com, tb1.bdstatic.com, tb2.bdstatic.com, ss0.bdstatic.com, gss0.bdstatic.com, newclient.map.baidu.com, res.xiaojukeji.com, common.diditaxi.com.cn, hd.xiaojukeji.com, freight.xiaojukeji.com, daijia.kuaidadi.com, ct.xiaojukeji.com, conf.diditaxi.com.cn, ad.12306.cn, gab.122.gov.cn, home.umetrip.com, discardrp.umetrip.com, startup.umetrip.com, oss.umetrip.com, *.api.moji.com, fcard.api.moji.com, vdo.api.moji.com, sns.api.moji.com, mme.api.moji.com, psnlz.api.moji.com, adlaunch.moji.com, tnc*.zijieapi.com, wmapi.meituan.com, alita.waimai.meituan.com, portal-portm.meituan.com, elemecdn.com, nr-op.elemecdn.com, g.alicdn.com, shopping.ele.me, waimai-guide.ele.me, acs.m.taobao.com, api-marketing.zhinengxiyifang.cn, adsoss.zhinengxiyifang.cn, ads.zhinengxiyifang.cn, api.m.jd.com, guide-acs.m.taobao.com, poplayer.template.alibaba.com, api.pinduoduo.com, api.yangkeduo.com, mobile.yangkeduo.com, acs.m.goofish.com, g-acs.m.goofish.com, sh-gateway.shihuo.cn, *.googlevideo.com, www.youtube.com, s.youtube.com, youtubei.googleapis.com, x.com, gql.reddit.com, gql-fed.reddit.com, *.tiktokv.com, *-spclient.spotify.com, spclient.wg.spotify.com

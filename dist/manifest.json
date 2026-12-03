@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-03 20:49:00 UTC",
+  "generated": "2026-12-03 21:13:25 UTC",
   "sources_ok": 43,
   "sources_total": 43,
   "mitm_hosts": [
@@ -110,14 +110,15 @@
     "alita.waimai.meituan.com",
     "portal-portm.meituan.com",
     "elemecdn.com",
-    "fuss10.elemecdn.com",
-    "cube.elemecdn.com",
     "nr-op.elemecdn.com",
+    "g.alicdn.com",
+    "shopping.ele.me",
+    "waimai-guide.ele.me",
+    "acs.m.taobao.com",
     "api-marketing.zhinengxiyifang.cn",
     "adsoss.zhinengxiyifang.cn",
     "ads.zhinengxiyifang.cn",
     "api.m.jd.com",
-    "acs.m.taobao.com",
     "guide-acs.m.taobao.com",
     "poplayer.template.alibaba.com",
     "api.pinduoduo.com",
@@ -224,6 +225,10 @@
     },
     {
       "url": "https://raw.githubusercontent.com/lujundaren/myrules/main/scripts/moji.js",
+      "host": "raw.githubusercontent.com"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/lujundaren/myrules/main/scripts/taobao-flash.js",
       "host": "raw.githubusercontent.com"
     },
     {
