@@ -1,5 +1,5 @@
 #!name=去广告规则增强版
-#!desc=每日自动合并 | 源 49 | MITM 140 | 脚本 36 | 2026-12-03 22:05:38 UTC
+#!desc=每日自动合并 | 源 49 | MITM 140 | 脚本 36 | 2026-12-03 22:06:12 UTC
 #!category=广告拦截
 #!author=lujundaren
 
@@ -1320,7 +1320,7 @@ DOMAIN,d.meituan.net,REJECT
 DOMAIN-SUFFIX,analytics.meituan.net,REJECT
 DOMAIN,app-monitor.ele.me,REJECT
 DOMAIN,h-adashx.ut.ele.me,REJECT
-DOMAIN,display-sc.miguvideo.com,REJECT
+DOMAIN,display-sc.miguvideo.com,REJECT,pre-matching
 DOMAIN,ads.95516.com,REJECT,extended-matching,pre-matching
 URL-REGEX,^http:\/\/\w{32}\.jddebug\.com\/diagnose\?,REJECT
 AND,((URL-REGEX,"^http:\/\/.+\/amdc\/mobileDispatch"),(USER-AGENT,"%E9%97%B2%E9%B1%BC*")),REJECT
