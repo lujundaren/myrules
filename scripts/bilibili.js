@@ -169,6 +169,18 @@ if (body) {
       }
     }
 
+    // 搜索广场的 trending 是热搜榜，recommend 是推荐栏目。
+    else if (/^https?:\/\/[^/]+\/x\/v2\/search\/square(?:\?[^#]*)?$/.test(url)) {
+      if (Array.isArray(obj.data)) {
+        obj.data = obj.data.filter(section => {
+          if (section?.type === 'trending' || section?.type === 'history') return true;
+
+          const title = typeof section?.title === 'string' ? section.title.trim() : '';
+          return section?.type !== 'recommend' && title !== '推荐' && title !== '大家都在看';
+        });
+      }
+    }
+
     // 7. 搜索页面推广广告视频过滤【补全】
     else if (url.includes('/x/v2/search')) {
       if (obj.data) {
