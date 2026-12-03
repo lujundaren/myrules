@@ -1,5 +1,5 @@
 #!name=去广告规则增强版
-#!desc=每日自动合并 | 源 49 | MITM 140 | 脚本 36 | 2026-12-03 22:06:12 UTC
+#!desc=每日自动合并 | 源 49 | MITM 140 | 脚本 36 | 2026-12-03 22:15:33 UTC
 #!category=广告拦截
 #!author=lujundaren
 
@@ -1321,6 +1321,7 @@ DOMAIN-SUFFIX,analytics.meituan.net,REJECT
 DOMAIN,app-monitor.ele.me,REJECT
 DOMAIN,h-adashx.ut.ele.me,REJECT
 DOMAIN,display-sc.miguvideo.com,REJECT,pre-matching
+DOMAIN,display2-sc.miguvideo.com,REJECT,pre-matching
 DOMAIN,ads.95516.com,REJECT,extended-matching,pre-matching
 URL-REGEX,^http:\/\/\w{32}\.jddebug\.com\/diagnose\?,REJECT
 AND,((URL-REGEX,"^http:\/\/.+\/amdc\/mobileDispatch"),(USER-AGENT,"%E9%97%B2%E9%B1%BC*")),REJECT
@@ -1500,6 +1501,7 @@ https?:\/\/(ipv4|interface\d?)\.music\.163.com\/e?api\/ad data-type=text data="{
 ^https?:\/\/gss0\.bdstatic\.com\/.+?\/static\/wiseindex\/img\/bd_red_packet\.png data-type=tiny-gif
 ^https?:\/\/hd\.xiaojukeji\.com\/d data-type=text data="{}" header="Content-Type:application/json"
 ^https?:\/\/api\.mcd\.cn\/bff\/portal\/(?:home\/splash|richpop)(?:\?[^#]*)?$ data-type=text data="" status-code=200
+^https?:\/\/h\.app\.coc\.10086\.cn(?::443)?\/biz-orange\/DA\/baseServiceFunction\/getAdverList\/?(?:\?[^#]*)?$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 ^https?:\/\/ads\.zhinengxiyifang\.cn\/api\/v1\.1\/ads\/* data-type=text data=" "
 ^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idlemtopsearch\.item\.search\.activate\/2\.0 data-type=text data="{}" header="Content-Type:application/json"
 ^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idlemtopsearch\.search\.discover\/1\.0 data-type=text data="{}" header="Content-Type:application/json"
