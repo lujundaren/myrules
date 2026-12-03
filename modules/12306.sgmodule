@@ -1,0 +1,10 @@
+#!name=铁路12306广告过滤
+#!desc=在独立广告接口按广告位返回空广告或短开屏配置。
+#!category=去广告
+
+# 广告位及响应形状参考 https://github.com/kokoryh/Script/blob/master/js/12306.js
+[Script]
+Railway12306.AdList = type=http-request,pattern=^https?:\/\/ad\.12306\.cn\/ad\/ser\/getAdList\/?(?:\?[^#]*)?$,requires-body=1,timeout=5,script-path=https://raw.githubusercontent.com/lujundaren/myrules/main/scripts/railway12306.js
+
+[MITM]
+hostname = %APPEND% ad.12306.cn

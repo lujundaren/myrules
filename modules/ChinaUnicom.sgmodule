@@ -1,0 +1,11 @@
+#!name=中国联通开屏广告过滤
+#!desc=只过滤开屏广告请求。
+#!category=去广告
+
+# https://github.com/fmz200/wool_scripts/blob/main/Shadowrocket/module/split/partZ/ChinaUnicom.srmodule
+[URL Rewrite]
+^https?:\/\/m\.client\.10010\.com\/mobileService\/(?:activity|customer)\/get_startadv\/?(?:\?[^#]*)?$ - reject-img
+^https?:\/\/m\.client\.10010\.com\/uniAdmsInterface\/getWelcomeAd\/?(?:\?[^#]*)?$ - reject-img
+
+[MITM]
+hostname = %APPEND% m.client.10010.com

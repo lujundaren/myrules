@@ -1,0 +1,13 @@
+#!name=夸克广告过滤
+#!desc=过滤原生广告、云盘及书架推广横幅和搜索广告配置。
+#!category=去广告
+
+# https://github.com/zirawell/R-Store
+[URL Rewrite]
+^https?:\/\/huichuan\.sm\.cn\/nativead(?:[/?]|$) - reject-dict
+
+[Script]
+Quark.AdConfig = type=http-response,pattern=^https?:\/\/open-cms-api\.(?:uc|quark)\.cn\/open-cms(?:[/?]|$),requires-body=1,max-size=0,timeout=5,script-path=https://raw.githubusercontent.com/lujundaren/myrules/main/scripts/quark-ads.js
+
+[MITM]
+hostname = %APPEND% huichuan.sm.cn, open-cms-api.uc.cn, open-cms-api.quark.cn

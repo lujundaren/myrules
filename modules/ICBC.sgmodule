@@ -1,0 +1,10 @@
+#!name=工商银行开屏广告过滤
+#!desc=过滤公开规则标注的工行开屏广告素材目录。
+#!category=去广告
+
+# https://github.com/fmz200/wool_scripts/blob/main/Shadowrocket/module/split/partG/ICBC.srmodule
+[URL Rewrite]
+^https?:\/\/v\.icbc\.com\.cn\/userfiles\/Resources\/WAP\/advertisement\/[^?#]+ - reject-200
+
+[MITM]
+hostname = %APPEND% v.icbc.com.cn

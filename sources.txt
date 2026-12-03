@@ -4,10 +4,10 @@
 # ==============================================================================
 
 # ----------------- 1. 全局广告拦截与基础防护 (必须置顶) -----------------
-# General 通用基础规则：阻断 UDP 443 (QUIC/HTTP3)，强制应用回退 TCP 以保证 MITM 与去广告 100% 生效
+# General 通用基础规则：全局阻断 UDP 443，可用于定位 QUIC 绕过
 #modules/general.sgmodule
 
-# HTTPDNS 拦截器 (Kelee)：拦截主流平台与各App的 HTTPDNS 直连解析，杜绝绕过 DNS 与 MITM 框架
+# HTTPDNS 拦截器 (Kelee)：按需取用确认过的广告解析规则，共享解析器和全局关键词保持停用
 #modules/Block_HTTPDNS.sgmodule
 
 # 移动广告平台拦截器 (Kelee)：全网主流移动广告 SDK/联盟拦截（穿山甲、优量汇、快手联盟、百度联盟、泛连等）
@@ -61,11 +61,11 @@ https://raw.githubusercontent.com/fmz200/wool_scripts/main/Shadowrocket/module/s
 # 酷安 (Coolapk)：开屏头条广告、应用评论区赞助卡片净化
 https://raw.githubusercontent.com/fmz200/wool_scripts/main/Shadowrocket/module/split/partK/Coolapk.srmodule
 
-# 夸克 (Quark)：开屏动画广告、首页搜索底纹、资讯流广告去除
-https://raw.githubusercontent.com/fmz200/wool_scripts/main/Shadowrocket/module/split/partK/Quark.srmodule
+# 夸克：过滤原生广告、推广横幅和搜索广告配置
+modules/Quark.sgmodule
 
-# 百度网盘 (BaiduNetdisk)：开屏广告、浮层弹窗及首页商业推广横幅
-https://raw.githubusercontent.com/fmz200/wool_scripts/main/Shadowrocket/module/split/partB/BaiduNetdisk.srmodule
+# 百度网盘：过滤开屏、独立广告接口及推广配置
+modules/BaiduNetdisk.sgmodule
 
 # WPS Office：开屏全屏广告、模板推荐与会员推广弹窗过滤
 https://raw.githubusercontent.com/fmz200/wool_scripts/main/Shadowrocket/module/split/partW/WPS.srmodule
@@ -107,8 +107,8 @@ https://raw.githubusercontent.com/fmz200/wool_scripts/main/Shadowrocket/module/s
 # 滴滴出行 (DiDi)：路线规划页弹窗、腰封及红包推广过滤
 https://raw.githubusercontent.com/fmz200/wool_scripts/main/Shadowrocket/module/split/partD/DiDiChuxing.srmodule
 
-# 铁路12306：开屏全屏广告、首页顶栏轮播广告与接驳打车推广去除
-https://raw.githubusercontent.com/fmz200/wool_scripts/main/Shadowrocket/module/split/part1/12306.srmodule
+# 铁路12306：按广告位处理独立广告接口
+modules/12306.sgmodule
 
 # 交管12123：开屏广告去除
 https://raw.githubusercontent.com/fmz200/wool_scripts/main/Shadowrocket/module/split/part1/12123.srmodule
@@ -128,17 +128,17 @@ modules/McDonalds.sgmodule
 # 淘宝闪购（原饿了么）：过滤开屏配置、推广弹窗、广告曝光和首页悬浮推广
 modules/TaobaoFlash.sgmodule
 
-# 中国联通 (ChinaUnicom)：营业厅开屏广告与账单页推广净化
-#https://raw.githubusercontent.com/fmz200/wool_scripts/main/Shadowrocket/module/split/partZ/ChinaUnicom.srmodule
+# 中国联通：仅过滤开屏广告接口
+modules/ChinaUnicom.sgmodule
 
-# 中国移动 (ChinaMobile)：稳定去除开屏广告与悬浮窗（不干扰 client.app.coc，保留话费流量正常刷新）
-#modules/ChinaMobile.sgmodule
+# 中国移动：仅过滤全国版营销网关及山东版开屏接口
+modules/ChinaMobileSplash.sgmodule
 
-# 云闪付 (UnionPay)：开屏全屏广告与首页运营活动弹窗去除
-#https://raw.githubusercontent.com/fmz200/wool_scripts/main/Shadowrocket/module/split/partY/UnionPayCloudPay.srmodule
+# 云闪付：仅过滤开屏广告域名
+modules/UnionPayCloudPay.sgmodule
 
-# 中国工商银行 (ICBC)：手机银行广告浮窗与横幅推广净化
-#https://raw.githubusercontent.com/fmz200/wool_scripts/main/Shadowrocket/module/split/partG/ICBC.srmodule
+# 工商银行：仅过滤上游标注的开屏广告素材目录
+modules/ICBC.sgmodule
 
 # U净 (UJing)：海尔智能洗衣开屏广告与营销弹窗拦截
 https://raw.githubusercontent.com/fmz200/wool_scripts/main/Shadowrocket/module/split/partU/UJing.srmodule

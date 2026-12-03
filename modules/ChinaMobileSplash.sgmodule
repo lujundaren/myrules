@@ -1,0 +1,11 @@
+#!name=中国移动开屏广告过滤
+#!desc=过滤全国版网关及山东版开屏接口。
+#!category=去广告
+
+# 全国网关沿用仓库原有开屏路径，山东版沿用 homeWelcome 路径。
+[URL Rewrite]
+^https?:\/\/clientaccess\.10086\.cn\/biz-orange\/DN\/init\/startInit\/?(?:\?[^#]*)?$ - reject-200
+^https?:\/\/m\.sd\.10086\.cn\/zapi\/app_common\/homeWelcome\/welcome\.do(?:\?[^#]*)?$ - reject-200
+
+[MITM]
+hostname = %APPEND% clientaccess.10086.cn, m.sd.10086.cn

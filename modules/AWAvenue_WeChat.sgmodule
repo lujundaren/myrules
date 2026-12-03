@@ -42,7 +42,6 @@ DOMAIN,ad-scope.com.cn,REJECT,extended-matching,pre-matching
 DOMAIN,ad-sdk-config.youdao.com,REJECT,extended-matching,pre-matching
 DOMAIN,ad-splash-tracking.hktvmall.com,REJECT,extended-matching,pre-matching
 DOMAIN,ad-splash.hktvmall.com,REJECT,extended-matching,pre-matching
-DOMAIN,ad.12306.cn,REJECT,extended-matching,pre-matching
 DOMAIN,ad.51wnl.com,REJECT,extended-matching,pre-matching
 DOMAIN,ad.api.3g.youku.com,REJECT,extended-matching,pre-matching
 DOMAIN,ad.bn.netease.com,REJECT,extended-matching,pre-matching
@@ -115,7 +114,6 @@ DOMAIN,ads-shopping.shouqianba.com,REJECT,extended-matching,pre-matching
 DOMAIN,ads-video-al.xhscdn.com,REJECT,extended-matching,pre-matching
 DOMAIN,ads-video-qc.xhscdn.com,REJECT,extended-matching,pre-matching
 DOMAIN,ads-vp5.xhscdn.com,REJECT,extended-matching,pre-matching
-DOMAIN,ads.95516.com,REJECT,extended-matching,pre-matching
 DOMAIN,ads.adfunlink.com,REJECT,extended-matching,pre-matching
 DOMAIN,ads.auctions.yahoo.com,REJECT,extended-matching,pre-matching
 DOMAIN,ads.cup.com.cn,REJECT,extended-matching,pre-matching

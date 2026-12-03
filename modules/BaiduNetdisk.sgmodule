@@ -1,0 +1,15 @@
+#!name=百度网盘广告过滤
+#!desc=过滤开屏、独立广告请求及部分推广素材。
+#!category=去广告
+
+# https://github.com/fmz200/wool_scripts/blob/main/Shadowrocket/module/split/partB/BaiduNetdisk.srmodule
+# https://github.com/zirawell/R-Store
+[URL Rewrite]
+^https?:\/\/pan\.baidu\.com\/rest\/\d+\.\d+\/pcs\/(?:ad|adx)(?:[/?]|$) - reject-dict
+^https?:\/\/issuecdn\.baidupcs\.com\/issue\/netdisk\/guanggao(?:[/?]|$) - reject-200
+
+[Script]
+BaiduNetdisk.AdConfig = type=http-response,pattern=^https?:\/\/pan\.baidu\.com\/api\/getsyscfg\/?(?:\?[^#]*)?$,requires-body=1,max-size=0,timeout=5,script-path=https://raw.githubusercontent.com/lujundaren/myrules/main/scripts/baidu-netdisk.js
+
+[MITM]
+hostname = %APPEND% pan.baidu.com, issuecdn.baidupcs.com
