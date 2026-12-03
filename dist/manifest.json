@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-03 21:48:47 UTC",
+  "generated": "2026-12-03 22:05:38 UTC",
   "sources_ok": 49,
   "sources_total": 49,
   "mitm_hosts": [
@@ -115,12 +115,12 @@
     "waimai-guide.ele.me",
     "acs.m.taobao.com",
     "m.client.10010.com",
-    "client.app.coc.10086.cn",
     "clientaccess.10086.cn",
     "app.10086.cn",
     "h.app.coc.10086.cn",
     "m.sd.10086.cn",
     "res.app.coc.10086.cn",
+    "qwhdcdn.cmcc-cs.cn",
     "v.icbc.com.cn",
     "api-marketing.zhinengxiyifang.cn",
     "adsoss.zhinengxiyifang.cn",
