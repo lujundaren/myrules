@@ -7,6 +7,7 @@
 [Rule]
 # 此专用投放域名在开屏复现窗口内以 TCP 直连，沿用旧版模块的域名拦截。
 DOMAIN,display-sc.miguvideo.com,REJECT,pre-matching
+DOMAIN,display2-sc.miguvideo.com,REJECT,pre-matching
 
 [URL Rewrite]
 # 全国版与山东版开屏
@@ -20,6 +21,10 @@ DOMAIN,display-sc.miguvideo.com,REJECT,pre-matching
 # 全国版营销素材，仅匹配营销目录中的媒体文件。
 ^https?:\/\/res\.app\.coc\.10086\.cn(?::443)?\/qwhdcdn_cmcc-cs_cn\/prd-mgcenter\/[^?#]+\.(?:png|jpe?g|gif|webp|mp4)(?:\?[^#]*)?$ - reject-200
 ^https?:\/\/qwhdcdn\.cmcc-cs\.cn(?::443)?\/prd-mgcenter\/[^?#]+\.(?:png|jpe?g|gif|webp|mp4)(?:\?[^#]*)?$ - reject-200
+
+[Map Local]
+# 启动时请求的广告列表，返回空 JSON，不改写共用网关的其他接口。
+^https?:\/\/h\.app\.coc\.10086\.cn(?::443)?\/biz-orange\/DA\/baseServiceFunction\/getAdverList\/?(?:\?[^#]*)?$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
 [MITM]
 # 核心网关 client.app.coc.10086.cn 曾因证书固定影响话费和余量查询。
