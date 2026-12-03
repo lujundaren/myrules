@@ -119,8 +119,8 @@ modules/MojiWeather.sgmodule
 # 美团 (Meituan)：开屏广告、首页浮标与运营推广弹窗过滤
 modules/Meituan.sgmodule
 
-# 饿了么 (Eleme)：首页开屏红包弹窗、搜索底纹与信息流推广去除
-modules/Eleme.sgmodule
+# 淘宝闪购（原饿了么）：过滤开屏配置、推广弹窗、广告曝光和首页悬浮推广
+modules/TaobaoFlash.sgmodule
 
 # 中国联通 (ChinaUnicom)：营业厅开屏广告与账单页推广净化
 #https://raw.githubusercontent.com/fmz200/wool_scripts/main/Shadowrocket/module/split/partZ/ChinaUnicom.srmodule
