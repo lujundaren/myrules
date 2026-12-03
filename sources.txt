@@ -131,7 +131,7 @@ modules/TaobaoFlash.sgmodule
 # 中国联通：仅过滤开屏广告接口
 modules/ChinaUnicom.sgmodule
 
-# 中国移动：仅过滤全国版营销网关及山东版开屏接口
+# 中国移动：过滤开屏广告、首页推广弹窗和营销素材
 modules/ChinaMobileSplash.sgmodule
 
 # 云闪付：仅过滤开屏广告域名
