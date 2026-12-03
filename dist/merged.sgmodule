@@ -1,5 +1,5 @@
 #!name=去广告规则增强版
-#!desc=每日自动合并 | 源 49 | MITM 136 | 脚本 36 | 2026-12-03 21:28:44 UTC
+#!desc=每日自动合并 | 源 49 | MITM 136 | 脚本 36 | 2026-12-03 21:35:26 UTC
 #!category=广告拦截
 #!author=lujundaren
 
@@ -1423,7 +1423,7 @@ AND,((DOMAIN,youtubei.googleapis.com), (PROTOCOL,UDP)),REJECT
 ^https:\/\/api\.live\.bilibili\.com\/xlive\/e-commerce-interface\/v1\/ecommerce-user\/get_shopping_info\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 ^https:\/\/line3-h5-mobile-api\.biligame\.com\/game\/live\/large_card_material\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 ^https:\/\/line3-h5-mobile-api\.biligame\.com\/game\/center\/h5\/small\/game\/advertising_position\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
-^https:\/\/ap[ip]\.(bilibili\.com|biliapi\.net)\/x\/(resource\/(top\/activity|patch\/tab(\/v2)?)|v2\/search\/square|vip\/ads\/materials|v2\/view\/material)\? data-type=text data="{\"code\":-404,\"message\":\"-404\",\"ttl\":1,\"data\":null}" status-code=200 header="Content-Type:application/json"
+^https:\/\/ap[ip]\.(bilibili\.com|biliapi\.net)\/x\/(resource\/(top\/activity|patch\/tab(\/v2)?)|vip\/ads\/materials|v2\/view\/material)\? data-type=text data="{\"code\":-404,\"message\":\"-404\",\"ttl\":1,\"data\":null}" status-code=200 header="Content-Type:application/json"
 ^https:\/\/api\.bilibili\.com\/pgc\/activity\/deliver\/material\/receive\? data-type=text data="{\"code\":0,\"data\":{\"closeType\":\"close_win\",\"container\":[],\"showTime\":\"\"},\"message\":\"success\"}" status-code=200 header="Content-Type:application/json"
 ^https:\/\/api\.bilibili\.com\/pgc\/activity\/(deliver\/material\/receive-activity|deliver\/susWin\/receive|receiveAward)\? data-type=text data="{\"code\":0,\"data\":{\"closeType\":\"close_win\",\"container\":[],\"showTime\":\"\"},\"message\":\"success\"}" status-code=200 header="Content-Type:application/json"
 ^https:\/\/api\.bilibili\.com\/pgc\/pay\/iaa\/ad\/(request|redeem)\? data-type=text data="{\"code\":0,\"data\":{},\"message\":\"0\"}" status-code=200 header="Content-Type:application/json"
