@@ -6,7 +6,7 @@
 # https://github.com/aoomee/Loon-Adblock-Plugins/blob/main/plugins/cmcc.plugin
 [Rule]
 # 此专用投放域名在开屏复现窗口内以 TCP 直连，沿用旧版模块的域名拦截。
-DOMAIN,display-sc.miguvideo.com,REJECT
+DOMAIN,display-sc.miguvideo.com,REJECT,pre-matching
 
 [URL Rewrite]
 # 全国版与山东版开屏
