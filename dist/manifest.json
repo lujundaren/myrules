@@ -1,7 +1,7 @@
 {
-  "generated": "2026-12-03 21:19:36 UTC",
-  "sources_ok": 45,
-  "sources_total": 45,
+  "generated": "2026-12-03 21:28:44 UTC",
+  "sources_ok": 49,
+  "sources_total": 49,
   "mitm_hosts": [
     "-i.vip.iqiyi.com",
     "-redirector*.googlevideo.com",
@@ -48,15 +48,11 @@
     "api.douban.com",
     "api.coolapk.com",
     "www.coolapk.com",
+    "huichuan.sm.cn",
     "open-cms-api.uc.cn",
     "open-cms-api.quark.cn",
     "pan.baidu.com",
-    "ndstatic.cdn.bcebos.com",
-    "staticsns.cdn.bcebos.com",
     "issuecdn.baidupcs.com",
-    "update.pan.baidu.com",
-    "fc-video.cdn.bcebos.com",
-    "rp.hpplay.cn",
     "ios.wps.cn",
     "mobile-pic.cache.iciba.com",
     "api.club.lenovo.cn",
@@ -118,6 +114,10 @@
     "shopping.ele.me",
     "waimai-guide.ele.me",
     "acs.m.taobao.com",
+    "m.client.10010.com",
+    "clientaccess.10086.cn",
+    "m.sd.10086.cn",
+    "v.icbc.com.cn",
     "api-marketing.zhinengxiyifang.cn",
     "adsoss.zhinengxiyifang.cn",
     "ads.zhinengxiyifang.cn",
@@ -202,7 +202,11 @@
       "host": "raw.githubusercontent.com"
     },
     {
-      "url": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/quark.js",
+      "url": "https://raw.githubusercontent.com/lujundaren/myrules/main/scripts/quark-ads.js",
+      "host": "raw.githubusercontent.com"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/lujundaren/myrules/main/scripts/baidu-netdisk.js",
       "host": "raw.githubusercontent.com"
     },
     {
@@ -226,7 +230,7 @@
       "host": "raw.githubusercontent.com"
     },
     {
-      "url": "https://raw.githubusercontent.com/kokoryh/Script/master/js/12306.js",
+      "url": "https://raw.githubusercontent.com/lujundaren/myrules/main/scripts/railway12306.js",
       "host": "raw.githubusercontent.com"
     },
     {
