@@ -16,11 +16,14 @@
 # 可莉生态高频应用与小程序去广告补充：补齐微信小程序、番茄小说、喜马拉雅、全民K歌、Soul、彩云天气、叮咚买菜、七猫、快看等
 #modules/Kelee_Enhance.sgmodule
 
-# 秋风 AWAvenue 本地兼容版：通用广告拦截，放行微信界面和淘宝互动小程序资源
+# 秋风 AWAvenue 本地版：通用广告拦截，保留铁路、银联和淘宝相关兼容调整
 modules/AWAvenue_WeChat.sgmodule
 
 
 # ----------------- 2. 微信生态与小程序优化 -----------------
+# 微信小程序去广告：按应用匹配独立广告接口
+modules/WeChatMiniPrograms.sgmodule
+
 # 微信公众号文章内嵌广告与底部推广过滤
 https://raw.githubusercontent.com/fmz200/wool_scripts/main/Shadowrocket/module/split/partW/WeChatOfficialAccount.srmodule
 

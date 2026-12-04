@@ -1,4 +1,4 @@
-#!name=AWAvenue 去广告（微信小程序兼容版）
+#!name=AWAvenue 去广告（本地版）
 #!desc=Update time: 2026-12-02 11:21:54 UTC+8\nHomepage: https://github.com/TG-Twilight/AWAvenue-Ads-Rule
 #!category=广告拦截
 #!author=TG-Twilight[https://github.com/TG-Twilight]
@@ -8,7 +8,6 @@
 # 基于 TG-Twilight 的 AWAvenue Ads Rule（GPL-3.0），上游版本 b70d71b65b83e0c152641bb6bb4dcf5375e286b7。
 # 上游源：https://raw.githubusercontent.com/TG-Twilight/AWAvenue-Ads-Rule/b70d71b65b83e0c152641bb6bb4dcf5375e286b7/Filters/AWAvenue-Ads-Rule-Shadowrocket.module
 # 许可见同目录 AWAvenue.LICENSE。
-# 2026-12-04 本地修改：移除 wxa.wxs.qq.com 的整域拒绝，恢复小程序界面资源的加载。
 
 [Rule]
 IP-CIDR,111.20.26.186/32,REJECT,no-resolve,pre-matching
@@ -962,6 +961,7 @@ DOMAIN,ws.sj.qq.com,REJECT,extended-matching,pre-matching
 DOMAIN,ws.tapjoyads.com,REJECT,extended-matching,pre-matching
 DOMAIN,wv.inner-active.mobi,REJECT,extended-matching,pre-matching
 DOMAIN,wwads.cn,REJECT,extended-matching,pre-matching
+DOMAIN,wxa.wxs.qq.com,REJECT,extended-matching,pre-matching
 DOMAIN,wxaintpcos.wxqcloud.qq.com.cn,REJECT,extended-matching,pre-matching
 DOMAIN,wximg.wxs.qq.com,REJECT,extended-matching,pre-matching
 DOMAIN,wxsmw.wxs.qq.com,REJECT,extended-matching,pre-matching

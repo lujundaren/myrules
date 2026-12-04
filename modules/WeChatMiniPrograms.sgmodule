@@ -1,0 +1,31 @@
+#!name=微信小程序去广告
+#!desc=按域名和路径过滤点单、快递、出行等小程序的独立广告请求。
+#!author=lujundaren
+#!category=去广告
+
+# 规则参考：墨鱼 Applet.conf、奶思顺丰小程序模块、仓库内可莉小程序规则。
+# https://github.com/ddgksf2013/Rewrite/blob/master/AdBlock/Applet.conf
+# https://github.com/fmz200/wool_scripts/blob/main/Shadowrocket/module/split/partS/SFExpressMiniProgram.srmodule
+# https://github.com/lujundaren/myrules/blob/main/modules/Kelee_Enhance.sgmodule
+
+[Map Local]
+# 便利蜂横幅、顺丰信息流广告和积分页广告。
+^https?:\/\/api\.blibee\.com\/cvsnotify-api\/cvs\/notify\/app\/banner\/v[0-9]+(?:\?[^#]*)?$ data-type=text data="{}" header="Content-Type:application/json"
+^https?:\/\/ucmp\.sf-express\.com\/proxy\/operation-platform\/info-flow-adver\/query(?:\?[^#]*)?$ data-type=text data="{}" header="Content-Type:application/json"
+^https?:\/\/mcs-mimp-web\.sf-express\.com\/mcs-mimp\/integralPlanet\/getCxAdvertiseList(?:\?[^#]*)?$ data-type=text data="{}" header="Content-Type:application/json"
+
+[URL Rewrite]
+# 企迈点单、蜜雪冰城和加油中石化的独立广告接口。
+^https?:\/\/webapi\.qmai\.cn\/web\/catering\/advertising\/[A-Za-z0-9_/-]+(?:\?[^#]*)?$ - reject-dict
+^https?:\/\/mxsa\.mxbc\.net\/api\/v1\/adinfo\/adplace\/query(?:\?[^#]*)?$ - reject-dict
+^https?:\/\/minipro\.95504\.net\/app\/json\/ad\/get(?:Pop|Index)AdData(?:\?[^#]*)?$ - reject
+^https?:\/\/ne\.gdsz\.sinopec\.com\/gateway\/api\/omp\/mt\/appAdvertising(?:\?[^#]*)?$ - reject-dict
+
+# 曹操出行、闪送、邮政和猫眼的独立广告接口。
+^https?:\/\/minicap\.caocaokeji\.cn\/advert-bss\/pullAdvert(?:\?[^#]*)?$ - reject-dict
+^https?:\/\/ads\.ishansong\.com\/advert(?:\/[^?#]*)?(?:\?[^#]*)?$ - reject-dict
+^https?:\/\/ump\.ems\.com\.cn\/mailAd(?:\?[^#]*)?$ - reject
+^https?:\/\/wx\.maoyan\.com\/maoyansh\/myshow\/ajax\/ad\/detail(?:\?[^#]*)?$ - reject-dict
+
+[MITM]
+hostname = %APPEND% api.blibee.com, ucmp.sf-express.com, mcs-mimp-web.sf-express.com, webapi.qmai.cn, mxsa.mxbc.net, minipro.95504.net, ne.gdsz.sinopec.com, minicap.caocaokeji.cn, ads.ishansong.com, ump.ems.com.cn, wx.maoyan.com
