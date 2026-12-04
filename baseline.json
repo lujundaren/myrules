@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-04 09:42:11 UTC",
+  "updated": "2026-12-04 11:22:11 UTC",
   "source_hashes": {
     "modules/AWAvenue_WeChat.sgmodule": "c25dd7ffa64a6b4a22b30718aeb0b2449f4e0cdae54b8a8298657de658733270",
     "modules/WeChatMiniPrograms.sgmodule": "f01fa07601d3d83a772dd2e054bc96366ba3a754b071dad61ee44326b3a34012",
@@ -34,7 +34,7 @@
     "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Shadowrocket/module/split/partH/HangLvZongHeng.srmodule": "de1316260a64bd95222bc210636817098e177ee951495777323fe414d8dc2b25",
     "modules/MojiWeather.sgmodule": "59b17fb26a611fa9517d1fe5e8af92b9b861e8d610aedfccb038b8d518bb6fb3",
     "modules/Meituan.sgmodule": "6184d302866b6d97f64bc297a453ab85fbddddd74518bf3b43a997d4b932a472",
-    "modules/McDonalds.sgmodule": "35f8022e8f61f97763d71f49b87ba87156487c81c25617177ef196548528511d",
+    "modules/McDonalds.sgmodule": "478bd575882fa2936ce1e140544cf5ff81e543d7514ae3e343d60685b5cd870d",
     "modules/TaobaoFlash.sgmodule": "6005ac6cd3df3f7f22e14d82704b04fa265fe63aa17cbe39e7fbb64a6554af05",
     "modules/ChinaUnicom.sgmodule": "cb2c1920f119df4d871ac77dbb5e9392a798a2c83c17e21fab30ad6dc12b2cd9",
     "modules/ChinaMobileSplash.sgmodule": "de8463ec4516368c81fe90a05432ccf665bb952be2cc975f524ed5108a3e2e53",
@@ -208,6 +208,7 @@
     "alita.waimai.meituan.com",
     "portal-portm.meituan.com",
     "api.mcd.cn",
+    "api2.mcd.cn",
     "elemecdn.com",
     "nr-op.elemecdn.com",
     "g.alicdn.com",
