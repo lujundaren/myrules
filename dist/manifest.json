@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-04 09:35:50 UTC",
+  "generated": "2026-12-04 09:42:11 UTC",
   "sources_ok": 50,
   "sources_total": 50,
   "mitm_hosts": [
@@ -254,10 +254,6 @@
     },
     {
       "url": "https://raw.githubusercontent.com/lujundaren/myrules/main/scripts/moji.js",
-      "host": "raw.githubusercontent.com"
-    },
-    {
-      "url": "https://raw.githubusercontent.com/lujundaren/myrules/main/scripts/mcd-ads.js",
       "host": "raw.githubusercontent.com"
     },
     {
