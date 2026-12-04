@@ -1,5 +1,5 @@
 #!name=去广告规则增强版
-#!desc=每日自动合并 | 源 50 | MITM 151 | 脚本 36 | 2026-12-04 09:28:12 UTC
+#!desc=每日自动合并 | 源 50 | MITM 151 | 脚本 38 | 2026-12-04 09:35:50 UTC
 #!category=广告拦截
 #!author=lujundaren
 
@@ -1393,6 +1393,7 @@ AND,((DOMAIN,youtubei.googleapis.com), (PROTOCOL,UDP)),REJECT
 ^https?:\/\/wmapi\.meituan\.com\/api\/v\d+\/loadInfo - reject-200
 ^https?:\/\/alita\.waimai\.meituan\.com\/alita\/ad\/ - reject-200
 ^https?:\/\/portal-portm\.meituan\.com\/ad\/ - reject-200
+^https?:\/\/api\.mcd\.cn(?::443)?\/bff\/portal\/richpop\/?(?:\?[^#]*)?$ - reject-dict
 ^https?:\/\/elemecdn\.com\/(?:[^/?#]+\/)+sitemap(?:\?[^#]*)?$ - reject-200
 ^https?:\/\/nr-op\.elemecdn\.com\/eleme\/transformer\/templates\/\w_eleme_home_yolo_popup(?:[/?#]|\.(?:js|json|zip)(?:[?#]|$)|$) - reject
 ^https?:\/\/g\.alicdn\.com\/TBTakeout\/et-store\/(?:\d+(?:\.\d+)*\/)?weex\/store-brand-popup(?:[/?#]|\.(?:js|json|weex)(?:[?#]|$)|$) - reject-dict
@@ -1401,7 +1402,6 @@ AND,((DOMAIN,youtubei.googleapis.com), (PROTOCOL,UDP)),REJECT
 ^https?:\/\/waimai-guide\.ele\.me\/h5\/mtop\.alsc\.eleme\.homepage\.miniapp\.popup(?:[/?#]|$) - reject-dict
 ^https?:\/\/m\.client\.10010\.com\/mobileService\/(?:activity|customer)\/get_startadv\/?(?:\?[^#]*)?$ - reject-img
 ^https?:\/\/m\.client\.10010\.com\/uniAdmsInterface\/getWelcomeAd\/?(?:\?[^#]*)?$ - reject-img
-^https?:\/\/(?:clientaccess|app)\.10086\.cn(?::443)?\/biz-orange\/DN\/init\/startInit\/?(?:\?[^#]*)?$ - reject-200
 ^https?:\/\/m\.sd\.10086\.cn(?::443)?\/zapi\/app_common\/homeWelcome\/welcome\.do(?:\?[^#]*)?$ - reject-200
 ^https?:\/\/(?:clientaccess|app)\.10086\.cn(?::443)?\/biz-orange\/DN\/explorePage\/getAdverList\/?(?:\?[^#]*)?$ - reject
 ^https?:\/\/(?:h\.app\.coc|clientaccess|app)\.10086\.cn(?::443)?\/biz-orange\/DN\/emotionMarket\/?(?:\?[^#]*)?$ - reject
@@ -1512,7 +1512,6 @@ https?:\/\/(ipv4|interface\d?)\.music\.163.com\/e?api\/ad data-type=text data="{
 ^https?:\/\/ss0\.bdstatic\.com/.+?_\d{3}_\d{4}\.jpg data-type=text data=" "
 ^https?:\/\/gss0\.bdstatic\.com\/.+?\/static\/wiseindex\/img\/bd_red_packet\.png data-type=tiny-gif
 ^https?:\/\/hd\.xiaojukeji\.com\/d data-type=text data="{}" header="Content-Type:application/json"
-^https?:\/\/api\.mcd\.cn\/bff\/portal\/(?:home\/splash|richpop)(?:\?[^#]*)?$ data-type=text data="" status-code=200
 ^https?:\/\/h\.app\.coc\.10086\.cn(?::443)?\/biz-orange\/DA\/baseServiceFunction\/getAdverList\/?(?:\?[^#]*)?$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 ^https?:\/\/ads\.zhinengxiyifang\.cn\/api\/v1\.1\/ads\/* data-type=text data=" "
 ^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idlemtopsearch\.item\.search\.activate\/2\.0 data-type=text data="{}" header="Content-Type:application/json"
@@ -1636,7 +1635,9 @@ NetEaseCloudMusic_foll = type=http-response, pattern=^https?:\/\/(ipv4|interface
 Railway12306.AdList = type=http-request,pattern=^https?:\/\/ad\.12306\.cn\/ad\/ser\/getAdList\/?(?:\?[^#]*)?$,requires-body=1,timeout=5,script-path=https://raw.githubusercontent.com/lujundaren/myrules/main/scripts/railway12306.js
 航旅纵横 = type=http-response, pattern=^http?:\/\/(114\.115\.217\.129)|(home\.umetrip\.com)\/gateway\/api\/umetrip\/native$, script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/umetrip/umetrip_ads.js, requires-body=true, timeout=60
 moji_my_page = type=http-response,pattern=^https?:\/\/.*api\.moji\.com\/json\/entrance\/list,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/lujundaren/myrules/main/scripts/moji.js
+McDonalds.AdContent = type=http-response,pattern=^https?:\/\/api\.mcd\.cn(?::443)?\/bff\/portal\/(?:home\/(?:splash|pop)|richpop\/v2)\/?(?:\?[^#]*)?$,requires-body=1,max-size=0,timeout=5,script-path=https://raw.githubusercontent.com/lujundaren/myrules/main/scripts/mcd-ads.js
 TaobaoFlash.Homepage = type=http-response,pattern=^https?:\/\/(?:waimai-guide\.ele\.me\/(?:gw|h5)|acs\.m\.taobao\.com\/gw)\/mtop\.alsc\.eleme\.miniapp\.homepage(?:[/?#]|$),requires-body=1,max-size=0,timeout=5,script-path=https://raw.githubusercontent.com/lujundaren/myrules/main/scripts/taobao-flash.js
+ChinaMobile.StartAd = type=http-response,pattern=^https?:\/\/(?:clientaccess|h\.app\.coc|app)\.10086\.cn(?::443)?\/biz-orange\/DN\/init\/startInit\/?(?:\?[^#]*)?$,requires-body=1,max-size=0,timeout=5,script-path=https://raw.githubusercontent.com/lujundaren/myrules/main/scripts/cmcc-start-ads.js
 jd_remove_ads = type=http-response,pattern=^https:\/\/api\.m\.jd\.com\/client\.action\?(?:[^&#]*&)*functionId=(?:deliverLayer|getTabHomeInfo|myOrderInfo|orderTrackBusiness|personinfoBusiness|start|welcomeHome)(?:[&#]|$),requires-body=1,max-size=0,timeout=5,script-path=https://raw.githubusercontent.com/lujundaren/myrules/main/scripts/jd.js
 Taobao.Splash = type=http-response,pattern=^https?:\/\/guide-acs\.m\.taobao\.com\/gw\/mtop\.taobao\.wireless\.home\.splash\.awesome\.get(?:[/?]|$),requires-body=1,max-size=0,timeout=5,script-path=https://raw.githubusercontent.com/lujundaren/myrules/main/scripts/taobao-splash.js
 Pinduoduo.WaybillAds = type=http-response,pattern=^https?:\/\/mobile\.yangkeduo\.com\/proxy\/api\/api\/express\/post\/waybill\/red_packet\/goods_list(?:\?[^#]*)?$,requires-body=1,max-size=0,timeout=5,script-path=https://raw.githubusercontent.com/lujundaren/myrules/main/scripts/pinduoduo.js
