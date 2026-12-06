@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-06 08:31:49 UTC",
+  "generated": "2026-12-06 12:40:45 UTC",
   "sources_ok": 50,
   "sources_total": 50,
   "mitm_hosts": [
@@ -132,8 +132,6 @@
     "app.10086.cn",
     "h.app.coc.10086.cn",
     "m.sd.10086.cn",
-    "res.app.coc.10086.cn",
-    "qwhdcdn.cmcc-cs.cn",
     "v.icbc.com.cn",
     "api-marketing.zhinengxiyifang.cn",
     "adsoss.zhinengxiyifang.cn",
@@ -256,6 +254,10 @@
     },
     {
       "url": "https://raw.githubusercontent.com/lujundaren/myrules/main/scripts/moji.js",
+      "host": "raw.githubusercontent.com"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/lujundaren/myrules/main/scripts/mcd-ad-response.js",
       "host": "raw.githubusercontent.com"
     },
     {
