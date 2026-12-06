@@ -4,15 +4,10 @@
 
 # https://github.com/zirawell/R-Store
 # https://github.com/fmz200/wool_scripts/blob/main/Shadowrocket/module/split/partM/McDonalds.srmodule
-[Map Local]
-# 7.0.420 的 BFF 解析器先检查 success/code，再将 data 交给开屏和弹窗回调。
-# 请求层可根据 App 配置使用备用 BFF 域名 api2.mcd.cn。
-# App 仅归档非空列表。用一条无素材、已过期的记录覆盖旧开屏缓存。
-^https?:\/\/api(?:2)?\.mcd\.cn(?::443)?\/bff\/portal\/home\/splash\/?(?:\?[^#]*)?$ data-type=text data="{\"success\":true,\"code\":0,\"data\":{\"list\":[{\"id\":0,\"image\":\"\",\"url\":\"\",\"videoFlag\":0,\"countDown\":0,\"showTimeList\":[{\"beginDate\":\"2000-01-01\",\"endDate\":\"2000-01-02\",\"timeList\":[]}]}]}}" status-code=200 header="Content-Type:application/json"
-^https?:\/\/api(?:2)?\.mcd\.cn(?::443)?\/bff\/portal\/home\/pop\/?(?:\?[^#]*)?$ data-type=text data="{\"success\":true,\"code\":0,\"data\":{\"popList\":[]}}" status-code=200 header="Content-Type:application/json"
-^https?:\/\/api(?:2)?\.mcd\.cn(?::443)?\/bff\/portal\/richpop(?:\/v2)?\/?(?:\?[^#]*)?$ data-type=text data="{\"success\":true,\"code\":0,\"data\":{}}" status-code=200 header="Content-Type:application/json"
-# 友盟开屏回调对 no message 撤销旧的广告缓存记录。
-^https?:\/\/msg\.umengcloud\.com(?::443)?\/admsg\/v[23]\/launch\/?(?:\?[^#]*)?$ data-type=text data="{\"success\":\"fail\",\"error\":\"no message\"}" status-code=200 header="Content-Type:application/json"
+[Script]
+# 使用请求脚本返回完整的 HTTP 200 JSON，涵盖 BFF 和友盟开屏接口。
+McDonalds.BFFAds = type=http-request,pattern=^https?:\/\/api(?:2)?\.mcd\.cn(?::443)?\/bff\/portal\/(?:home\/(?:splash|pop)|richpop(?:\/v2)?)\/?(?:\?[^#]*)?$,timeout=5,script-path=https://raw.githubusercontent.com/lujundaren/myrules/main/scripts/mcd-ad-response.js
+McDonalds.UmengSplash = type=http-request,pattern=^https?:\/\/msg\.umengcloud\.com(?::443)?\/admsg\/v[23]\/launch\/?(?:\?[^#]*)?$,timeout=5,script-path=https://raw.githubusercontent.com/lujundaren/myrules/main/scripts/mcd-ad-response.js
 
 [MITM]
 hostname = %APPEND% api.mcd.cn, api2.mcd.cn, msg.umengcloud.com

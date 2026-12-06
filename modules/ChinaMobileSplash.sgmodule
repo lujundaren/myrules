@@ -1,5 +1,5 @@
 #!name=中国移动开屏与首页弹窗过滤
-#!desc=过滤全国版及山东版开屏广告、全国版首页推广弹窗、咪咕广告投放和营销目录中的媒体素材。
+#!desc=过滤全国版及山东版开屏广告、全国版首页推广弹窗及咪咕广告投放。
 #!category=去广告
 
 # https://github.com/fmz200/wool_scripts/blob/main/Shadowrocket/module/split/partZ/ChinaMobile.srmodule
@@ -17,10 +17,6 @@ DOMAIN,display2-sc.miguvideo.com,REJECT,pre-matching
 ^https?:\/\/(?:clientaccess|app)\.10086\.cn(?::443)?\/biz-orange\/DN\/explorePage\/getAdverList\/?(?:\?[^#]*)?$ - reject
 ^https?:\/\/(?:h\.app\.coc|clientaccess|app)\.10086\.cn(?::443)?\/biz-orange\/DN\/emotionMarket\/?(?:\?[^#]*)?$ - reject
 
-# 全国版营销素材，仅匹配营销目录中的媒体文件。
-^https?:\/\/res\.app\.coc\.10086\.cn(?::443)?\/qwhdcdn_cmcc-cs_cn\/prd-mgcenter\/[^?#]+\.(?:png|jpe?g|gif|webp|mp4)(?:\?[^#]*)?$ - reject-200
-^https?:\/\/qwhdcdn\.cmcc-cs\.cn(?::443)?\/prd-mgcenter\/[^?#]+\.(?:png|jpe?g|gif|webp|mp4)(?:\?[^#]*)?$ - reject-200
-
 [Map Local]
 # 30481 广告列表使用 App 的成功响应格式。
 ^https?:\/\/h\.app\.coc\.10086\.cn(?::443)?\/biz-orange\/DA\/baseServiceFunction\/getAdverList\/?(?:\?[^#]*)?$ data-type=text data="{\"retCode\":\"000000\",\"retDesc\":\"SUCCESS\",\"rspBody\":{\"adverList\":[]}}" status-code=200 header="Content-Type:application/json"
@@ -34,4 +30,4 @@ ChinaMobile.HomePopup = type=http-response,pattern=^https?:\/\/(?:clientaccess|h
 
 [MITM]
 # 核心网关 client.app.coc.10086.cn 曾因证书固定影响话费和余量查询。
-hostname = %APPEND% clientaccess.10086.cn, app.10086.cn, h.app.coc.10086.cn, m.sd.10086.cn, res.app.coc.10086.cn, qwhdcdn.cmcc-cs.cn
+hostname = %APPEND% clientaccess.10086.cn, app.10086.cn, h.app.coc.10086.cn, m.sd.10086.cn
