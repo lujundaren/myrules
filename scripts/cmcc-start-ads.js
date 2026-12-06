@@ -12,21 +12,25 @@ function clearStartImage(container) {
   return true;
 }
 
+function parseEnvelope(payload) {
+  if (!payload.trimStart().startsWith("{")) return null;
+  try {
+    return JSON.parse(payload);
+  } catch {
+    return null;
+  }
+}
+
 function clearResponseBody(parent) {
   if (!isObject(parent)) return false;
   const payload = parent.rspBody;
   if (typeof payload !== "string") return clearStartImage(payload);
 
   // Preserve string encoding when the envelope carries a serialized JSON object.
-  if (!payload.trimStart().startsWith("{")) return false;
-  try {
-    const decoded = JSON.parse(payload);
-    if (!clearStartImage(decoded)) return false;
-    parent.rspBody = JSON.stringify(decoded);
-    return true;
-  } catch {
-    return false;
-  }
+  const decoded = parseEnvelope(payload);
+  if (!clearStartImage(decoded)) return false;
+  parent.rspBody = JSON.stringify(decoded);
+  return true;
 }
 
 function dropStartImage(body) {
@@ -44,12 +48,24 @@ function dropStartImage(body) {
       clearResponseBody(response?.data),
     ].some(Boolean);
 
-    console.log(changed ? "[CMCC startInit] removed startImgInfo" : "[CMCC startInit] no editable startImgInfo");
-    return changed ? { body: JSON.stringify(response) } : {};
+    if (changed) {
+      console.log("[CMCC startInit] removed startImgInfo");
+      return { body: JSON.stringify(response) };
+    }
+
+    const hasOpaqueEnvelope = [response?.rspBody, response?.data?.rspBody]
+      .some(payload => typeof payload === "string" && payload.trim() && !parseEnvelope(payload));
+    console.log(hasOpaqueEnvelope ? "[CMCC startInit] opaque rspBody" : "[CMCC startInit] no startImgInfo");
+    return {};
   } catch {
     console.log("[CMCC startInit] non-JSON body");
     return {};
   }
 }
 
-$done(dropStartImage($response.body));
+if (typeof $response === "undefined") {
+  console.log("[CMCC startInit] request matched");
+  $done({});
+} else {
+  $done(dropStartImage($response.body));
+}

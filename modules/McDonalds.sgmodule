@@ -1,5 +1,5 @@
 #!name=麦当劳去广告
-#!desc=过滤中国大陆 App 的开屏广告列表和新旧首页营销弹窗。
+#!desc=过滤中国大陆 App 的开屏广告列表、友盟开屏和新旧首页营销弹窗。
 #!category=去广告
 
 # https://github.com/zirawell/R-Store
@@ -10,6 +10,8 @@
 ^https?:\/\/api(?:2)?\.mcd\.cn(?::443)?\/bff\/portal\/home\/splash\/?(?:\?[^#]*)?$ data-type=text data="{\"success\":true,\"code\":0,\"data\":{\"list\":[]}}" status-code=200 header="Content-Type:application/json"
 ^https?:\/\/api(?:2)?\.mcd\.cn(?::443)?\/bff\/portal\/home\/pop\/?(?:\?[^#]*)?$ data-type=text data="{\"success\":true,\"code\":0,\"data\":{\"popList\":[]}}" status-code=200 header="Content-Type:application/json"
 ^https?:\/\/api(?:2)?\.mcd\.cn(?::443)?\/bff\/portal\/richpop(?:\/v2)?\/?(?:\?[^#]*)?$ data-type=text data="{\"success\":true,\"code\":0,\"data\":{}}" status-code=200 header="Content-Type:application/json"
+# 友盟开屏回调对 no message 撤销旧的广告缓存记录。
+^https?:\/\/msg\.umengcloud\.com(?::443)?\/admsg\/v[23]\/launch\/?(?:\?[^#]*)?$ data-type=text data="{\"success\":\"fail\",\"error\":\"no message\"}" status-code=200 header="Content-Type:application/json"
 
 [MITM]
-hostname = %APPEND% api.mcd.cn, api2.mcd.cn
+hostname = %APPEND% api.mcd.cn, api2.mcd.cn, msg.umengcloud.com
