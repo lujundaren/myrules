@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-06 08:14:57 UTC",
+  "updated": "2026-12-06 08:31:49 UTC",
   "source_hashes": {
     "modules/AWAvenue_WeChat.sgmodule": "c25dd7ffa64a6b4a22b30718aeb0b2449f4e0cdae54b8a8298657de658733270",
     "modules/WeChatMiniPrograms.sgmodule": "f01fa07601d3d83a772dd2e054bc96366ba3a754b071dad61ee44326b3a34012",
@@ -34,10 +34,10 @@
     "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Shadowrocket/module/split/partH/HangLvZongHeng.srmodule": "de1316260a64bd95222bc210636817098e177ee951495777323fe414d8dc2b25",
     "modules/MojiWeather.sgmodule": "59b17fb26a611fa9517d1fe5e8af92b9b861e8d610aedfccb038b8d518bb6fb3",
     "modules/Meituan.sgmodule": "6184d302866b6d97f64bc297a453ab85fbddddd74518bf3b43a997d4b932a472",
-    "modules/McDonalds.sgmodule": "8ceda28698c7e261e712c0f5ceb0746672d93675df8dbc5ef839c00908faf754",
+    "modules/McDonalds.sgmodule": "8894eedf1ef74c5374a6a445243c431f5da3c8df8ec90fa1d0d0f74bbe674971",
     "modules/TaobaoFlash.sgmodule": "6005ac6cd3df3f7f22e14d82704b04fa265fe63aa17cbe39e7fbb64a6554af05",
     "modules/ChinaUnicom.sgmodule": "cb2c1920f119df4d871ac77dbb5e9392a798a2c83c17e21fab30ad6dc12b2cd9",
-    "modules/ChinaMobileSplash.sgmodule": "fa7b6bab37d2500adff5e33d435ac439e69cc90097a1871c50eaa025b6109997",
+    "modules/ChinaMobileSplash.sgmodule": "4efd99e96ed5663e8d62f8a447fef1b926434e58f514633908b20ca760a9bf56",
     "modules/UnionPayCloudPay.sgmodule": "d0f06f9b6faff86087bb6d66bc5efe8e7222974d8e39209c2fdaf6ba1e279e92",
     "modules/ICBC.sgmodule": "f2ffe7e4b16f09fa848205db6a1c8194a137827422a1279d5c3185c76344f85a",
     "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Shadowrocket/module/split/partU/UJing.srmodule": "b956be3c85dd70193828afc0df1cab0682a68ebdd905a7ff3ed7868bc1d1272b",
@@ -79,7 +79,7 @@
     "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/umetrip/umetrip_ads.js": "7a0f7976a4b8f47649684cc382832e425610e924e0fdc11ea2e06b1ebd2cbacf",
     "https://raw.githubusercontent.com/lujundaren/myrules/main/scripts/moji.js": "5a88bc64c47d122d374f188f84df7aca3102ce45daffadc31dd741ee70e03c82",
     "https://raw.githubusercontent.com/lujundaren/myrules/main/scripts/taobao-flash.js": "45886aa27f745c4d7f8bda2d468dbabe4588602a1dcf264eac0a1019c0bf3cda",
-    "https://raw.githubusercontent.com/lujundaren/myrules/main/scripts/cmcc-start-ads.js": "939c0d81e1aaaa8aa70adb9d900c05474768bd871591752dcc45e74884f9150f",
+    "https://raw.githubusercontent.com/lujundaren/myrules/main/scripts/cmcc-start-ads.js": "75c60a972f43c4d67e3894ad20a98c932af49728dfb46ae77d382d0002ab3639",
     "https://raw.githubusercontent.com/lujundaren/myrules/main/scripts/jd.js": "bfd093a10a63f9747750f73883c282f461983cffa5eba82f4b0eead19dcbe86d",
     "https://raw.githubusercontent.com/lujundaren/myrules/main/scripts/taobao-splash.js": "77ea0a9697628d697fe59b7d5d5c075b04f59a81d4baf5f3a769072ce3985f02",
     "https://raw.githubusercontent.com/lujundaren/myrules/main/scripts/pinduoduo.js": "16fa1650d00fb67a423a21b314553ca7d2addd865ce6547755eb1859a24fea05",

@@ -1,5 +1,5 @@
 #!name=去广告规则增强版
-#!desc=每日自动合并 | 源 50 | MITM 153 | 脚本 37 | 2026-12-06 08:14:57 UTC
+#!desc=每日自动合并 | 源 50 | MITM 153 | 脚本 37 | 2026-12-06 08:31:49 UTC
 #!category=广告拦截
 #!author=lujundaren
 
@@ -1511,11 +1511,11 @@ https?:\/\/(ipv4|interface\d?)\.music\.163.com\/e?api\/ad data-type=text data="{
 ^https?:\/\/ss0\.bdstatic\.com/.+?_\d{3}_\d{4}\.jpg data-type=text data=" "
 ^https?:\/\/gss0\.bdstatic\.com\/.+?\/static\/wiseindex\/img\/bd_red_packet\.png data-type=tiny-gif
 ^https?:\/\/hd\.xiaojukeji\.com\/d data-type=text data="{}" header="Content-Type:application/json"
-^https?:\/\/api(?:2)?\.mcd\.cn(?::443)?\/bff\/portal\/home\/splash\/?(?:\?[^#]*)?$ data-type=text data="{\"success\":true,\"code\":0,\"data\":{\"list\":[]}}" status-code=200 header="Content-Type:application/json"
+^https?:\/\/api(?:2)?\.mcd\.cn(?::443)?\/bff\/portal\/home\/splash\/?(?:\?[^#]*)?$ data-type=text data="{\"success\":true,\"code\":0,\"data\":{\"list\":[{\"id\":0,\"image\":\"\",\"url\":\"\",\"videoFlag\":0,\"countDown\":0,\"showTimeList\":[{\"beginDate\":\"2000-01-01\",\"endDate\":\"2000-01-02\",\"timeList\":[]}]}]}}" status-code=200 header="Content-Type:application/json"
 ^https?:\/\/api(?:2)?\.mcd\.cn(?::443)?\/bff\/portal\/home\/pop\/?(?:\?[^#]*)?$ data-type=text data="{\"success\":true,\"code\":0,\"data\":{\"popList\":[]}}" status-code=200 header="Content-Type:application/json"
 ^https?:\/\/api(?:2)?\.mcd\.cn(?::443)?\/bff\/portal\/richpop(?:\/v2)?\/?(?:\?[^#]*)?$ data-type=text data="{\"success\":true,\"code\":0,\"data\":{}}" status-code=200 header="Content-Type:application/json"
 ^https?:\/\/msg\.umengcloud\.com(?::443)?\/admsg\/v[23]\/launch\/?(?:\?[^#]*)?$ data-type=text data="{\"success\":\"fail\",\"error\":\"no message\"}" status-code=200 header="Content-Type:application/json"
-^https?:\/\/h\.app\.coc\.10086\.cn(?::443)?\/biz-orange\/DA\/baseServiceFunction\/getAdverList\/?(?:\?[^#]*)?$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https?:\/\/h\.app\.coc\.10086\.cn(?::443)?\/biz-orange\/DA\/baseServiceFunction\/getAdverList\/?(?:\?[^#]*)?$ data-type=text data="{\"retCode\":\"000000\",\"retDesc\":\"SUCCESS\",\"rspBody\":{\"adverList\":[]}}" status-code=200 header="Content-Type:application/json"
 ^https?:\/\/ads\.zhinengxiyifang\.cn\/api\/v1\.1\/ads\/* data-type=text data=" "
 ^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idlemtopsearch\.item\.search\.activate\/2\.0 data-type=text data="{}" header="Content-Type:application/json"
 ^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idlemtopsearch\.search\.discover\/1\.0 data-type=text data="{}" header="Content-Type:application/json"
@@ -1641,6 +1641,7 @@ moji_my_page = type=http-response,pattern=^https?:\/\/.*api\.moji\.com\/json\/en
 TaobaoFlash.Homepage = type=http-response,pattern=^https?:\/\/(?:waimai-guide\.ele\.me\/(?:gw|h5)|acs\.m\.taobao\.com\/gw)\/mtop\.alsc\.eleme\.miniapp\.homepage(?:[/?#]|$),requires-body=1,max-size=0,timeout=5,script-path=https://raw.githubusercontent.com/lujundaren/myrules/main/scripts/taobao-flash.js
 ChinaMobile.StartAdRequest = type=http-request,pattern=^https?:\/\/(?:clientaccess|h\.app\.coc|app)\.10086\.cn(?::443)?\/biz-orange\/DN\/init\/startInit\/?(?:\?[^#]*)?$,timeout=5,script-path=https://raw.githubusercontent.com/lujundaren/myrules/main/scripts/cmcc-start-ads.js
 ChinaMobile.StartAd = type=http-response,pattern=^https?:\/\/(?:clientaccess|h\.app\.coc|app)\.10086\.cn(?::443)?\/biz-orange\/DN\/init\/startInit\/?(?:\?[^#]*)?$,requires-body=1,max-size=0,timeout=5,script-path=https://raw.githubusercontent.com/lujundaren/myrules/main/scripts/cmcc-start-ads.js
+ChinaMobile.HomePopup = type=http-response,pattern=^https?:\/\/(?:clientaccess|h\.app\.coc|app)\.10086\.cn(?::443)?\/biz-orange\/DN\/homePage\/getPopupInfo\/?(?:\?[^#]*)?$,requires-body=1,max-size=0,timeout=5,script-path=https://raw.githubusercontent.com/lujundaren/myrules/main/scripts/cmcc-start-ads.js
 jd_remove_ads = type=http-response,pattern=^https:\/\/api\.m\.jd\.com\/client\.action\?(?:[^&#]*&)*functionId=(?:deliverLayer|getTabHomeInfo|myOrderInfo|orderTrackBusiness|personinfoBusiness|start|welcomeHome)(?:[&#]|$),requires-body=1,max-size=0,timeout=5,script-path=https://raw.githubusercontent.com/lujundaren/myrules/main/scripts/jd.js
 Taobao.Splash = type=http-response,pattern=^https?:\/\/guide-acs\.m\.taobao\.com\/gw\/mtop\.taobao\.wireless\.home\.splash\.awesome\.get(?:[/?]|$),requires-body=1,max-size=0,timeout=5,script-path=https://raw.githubusercontent.com/lujundaren/myrules/main/scripts/taobao-splash.js
 Pinduoduo.WaybillAds = type=http-response,pattern=^https?:\/\/mobile\.yangkeduo\.com\/proxy\/api\/api\/express\/post\/waybill\/red_packet\/goods_list(?:\?[^#]*)?$,requires-body=1,max-size=0,timeout=5,script-path=https://raw.githubusercontent.com/lujundaren/myrules/main/scripts/pinduoduo.js
