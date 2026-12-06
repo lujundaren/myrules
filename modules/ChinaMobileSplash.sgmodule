@@ -22,13 +22,15 @@ DOMAIN,display2-sc.miguvideo.com,REJECT,pre-matching
 ^https?:\/\/qwhdcdn\.cmcc-cs\.cn(?::443)?\/prd-mgcenter\/[^?#]+\.(?:png|jpe?g|gif|webp|mp4)(?:\?[^#]*)?$ - reject-200
 
 [Map Local]
-# 启动时请求的广告列表，返回空 JSON，不改写共用网关的其他接口。
-^https?:\/\/h\.app\.coc\.10086\.cn(?::443)?\/biz-orange\/DA\/baseServiceFunction\/getAdverList\/?(?:\?[^#]*)?$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+# 30481 广告列表使用 App 的成功响应格式。
+^https?:\/\/h\.app\.coc\.10086\.cn(?::443)?\/biz-orange\/DA\/baseServiceFunction\/getAdverList\/?(?:\?[^#]*)?$ data-type=text data="{\"retCode\":\"000000\",\"retDesc\":\"SUCCESS\",\"rspBody\":{\"adverList\":[]}}" status-code=200 header="Content-Type:application/json"
 
 [Script]
 # 分别记录启动请求和响应处理结果，只移除客户端读取的开屏配置字段。
 ChinaMobile.StartAdRequest = type=http-request,pattern=^https?:\/\/(?:clientaccess|h\.app\.coc|app)\.10086\.cn(?::443)?\/biz-orange\/DN\/init\/startInit\/?(?:\?[^#]*)?$,timeout=5,script-path=https://raw.githubusercontent.com/lujundaren/myrules/main/scripts/cmcc-start-ads.js
 ChinaMobile.StartAd = type=http-response,pattern=^https?:\/\/(?:clientaccess|h\.app\.coc|app)\.10086\.cn(?::443)?\/biz-orange\/DN\/init\/startInit\/?(?:\?[^#]*)?$,requires-body=1,max-size=0,timeout=5,script-path=https://raw.githubusercontent.com/lujundaren/myrules/main/scripts/cmcc-start-ads.js
+# BousCode.json 的 30315，移除营销弹窗字段，保留业务提醒。
+ChinaMobile.HomePopup = type=http-response,pattern=^https?:\/\/(?:clientaccess|h\.app\.coc|app)\.10086\.cn(?::443)?\/biz-orange\/DN\/homePage\/getPopupInfo\/?(?:\?[^#]*)?$,requires-body=1,max-size=0,timeout=5,script-path=https://raw.githubusercontent.com/lujundaren/myrules/main/scripts/cmcc-start-ads.js
 
 [MITM]
 # 核心网关 client.app.coc.10086.cn 曾因证书固定影响话费和余量查询。

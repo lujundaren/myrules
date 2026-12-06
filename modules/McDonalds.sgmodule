@@ -7,7 +7,8 @@
 [Map Local]
 # 7.0.420 的 BFF 解析器先检查 success/code，再将 data 交给开屏和弹窗回调。
 # 请求层可根据 App 配置使用备用 BFF 域名 api2.mcd.cn。
-^https?:\/\/api(?:2)?\.mcd\.cn(?::443)?\/bff\/portal\/home\/splash\/?(?:\?[^#]*)?$ data-type=text data="{\"success\":true,\"code\":0,\"data\":{\"list\":[]}}" status-code=200 header="Content-Type:application/json"
+# App 仅归档非空列表。用一条无素材、已过期的记录覆盖旧开屏缓存。
+^https?:\/\/api(?:2)?\.mcd\.cn(?::443)?\/bff\/portal\/home\/splash\/?(?:\?[^#]*)?$ data-type=text data="{\"success\":true,\"code\":0,\"data\":{\"list\":[{\"id\":0,\"image\":\"\",\"url\":\"\",\"videoFlag\":0,\"countDown\":0,\"showTimeList\":[{\"beginDate\":\"2000-01-01\",\"endDate\":\"2000-01-02\",\"timeList\":[]}]}]}}" status-code=200 header="Content-Type:application/json"
 ^https?:\/\/api(?:2)?\.mcd\.cn(?::443)?\/bff\/portal\/home\/pop\/?(?:\?[^#]*)?$ data-type=text data="{\"success\":true,\"code\":0,\"data\":{\"popList\":[]}}" status-code=200 header="Content-Type:application/json"
 ^https?:\/\/api(?:2)?\.mcd\.cn(?::443)?\/bff\/portal\/richpop(?:\/v2)?\/?(?:\?[^#]*)?$ data-type=text data="{\"success\":true,\"code\":0,\"data\":{}}" status-code=200 header="Content-Type:application/json"
 # 友盟开屏回调对 no message 撤销旧的广告缓存记录。
