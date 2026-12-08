@@ -26,7 +26,7 @@ DOMAIN,display2-sc.miguvideo.com,REJECT,pre-matching
 
 [Script]
 # 轮换开屏图。只检查此目录的 JPEG 路径，按真实 JPEG 或 WebP 画布尺寸判断。
-ChinaMobile.SplashImage = type=http-response,pattern=^https?:\/\/res\.app\.coc\.10086\.cn(?::443)?\/qwhdcdn_cmcc-cs_cn\/prd-mgcenter\/[0-9a-f]{32}\.jpe?g(?:\?[^#]*)?$,requires-body=1,binary-body-mode=1,max-size=2097152,timeout=5,script-path=https://raw.githubusercontent.com/lujundaren/myrules/main/scripts/cmcc-splash-image.js
+ChinaMobile.SplashImage = type=http-response,pattern=^https?:\/\/res\.app\.coc\.10086\.cn(?::443)?\/qwhdcdn_cmcc-cs_cn\/prd-mgcenter\/[0-9a-f]{32}\.jpe?g(?:\?[^#]*)?$,requires-body=1,binary-body-mode=1,max-size=2097152,timeout=5,script-path=https://raw.githubusercontent.com/lujundaren/myrules/e087e3e657d61901e7f5944cf9b3f74bc4ad3d20/scripts/cmcc-splash-image.js
 # 分别记录启动请求和响应处理结果，只移除客户端读取的开屏配置字段。
 ChinaMobile.StartAdRequest = type=http-request,pattern=^https?:\/\/(?:clientaccess|h\.app\.coc|app)\.10086\.cn(?::443)?\/biz-orange\/DN\/init\/startInit\/?(?:\?[^#]*)?$,timeout=5,script-path=https://raw.githubusercontent.com/lujundaren/myrules/main/scripts/cmcc-start-ads.js
 ChinaMobile.StartAd = type=http-response,pattern=^https?:\/\/(?:clientaccess|h\.app\.coc|app)\.10086\.cn(?::443)?\/biz-orange\/DN\/init\/startInit\/?(?:\?[^#]*)?$,requires-body=1,max-size=0,timeout=5,script-path=https://raw.githubusercontent.com/lujundaren/myrules/main/scripts/cmcc-start-ads.js
