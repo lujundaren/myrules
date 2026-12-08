@@ -35,4 +35,4 @@ ChinaMobile.HomePopup = type=http-response,pattern=^https?:\/\/(?:clientaccess|h
 
 [MITM]
 # 核心网关 client.app.coc.10086.cn 曾因证书固定影响话费和余量查询。
-hostname = %APPEND% clientaccess.10086.cn, app.10086.cn, h.app.coc.10086.cn, m.sd.10086.cn, res.app.coc.10086.cn
+hostname = %APPEND% clientaccess.10086.cn, app.10086.cn, h.app.coc.10086.cn, m.sd.10086.cn, res.app.coc.10086.cn,client.app.coc.10086.cn
