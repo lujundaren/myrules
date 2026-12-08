@@ -1,5 +1,5 @@
 #!name=去广告规则增强版
-#!desc=每日自动合并 | 源 50 | MITM 152 | 脚本 38 | 2026-12-08 06:15:55 UTC
+#!desc=每日自动合并 | 源 50 | MITM 152 | 脚本 38 | 2026-12-08 06:19:08 UTC
 #!category=广告拦截
 #!author=lujundaren
 
@@ -1402,7 +1402,7 @@ AND,((DOMAIN,youtubei.googleapis.com), (PROTOCOL,UDP)),REJECT
 ^https?:\/\/m\.client\.10010\.com\/mobileService\/(?:activity|customer)\/get_startadv\/?(?:\?[^#]*)?$ - reject-img
 ^https?:\/\/m\.client\.10010\.com\/uniAdmsInterface\/getWelcomeAd\/?(?:\?[^#]*)?$ - reject-img
 ^https?:\/\/m\.sd\.10086\.cn(?::443)?\/zapi\/app_common\/homeWelcome\/welcome\.do(?:\?[^#]*)?$ - reject-200
-^https?:\/\/res\.app\.coc\.10086\.cn(?::443)?\/qwhdcdn_cmcc-cs_cn\/prd-mgcenter\/(?:bb35be41221c4a64b427d6db05105982|917f8b6dda5942cdb11d00f8806526b8|ebdb98677f6342f9a056dd78f8700d6f|306cd97da80746f5b969b20c6616e4d4)\.jpg(?:\?[^#]*)?$ - reject
+^https?:\/\/res\.app\.coc\.10086\.cn(?::443)?\/qwhdcdn_cmcc-cs_cn\/prd-mgcenter\/(?:bb35be41221c4a64b427d6db05105982|917f8b6dda5942cdb11d00f8806526b8|ebdb98677f6342f9a056dd78f8700d6f|306cd97da80746f5b969b20c6616e4d4|766118f4182f4f2c8ef97712abf2acb1)\.jpg(?:\?[^#]*)?$ - reject
 ^https?:\/\/(?:clientaccess|app)\.10086\.cn(?::443)?\/biz-orange\/DN\/explorePage\/getAdverList\/?(?:\?[^#]*)?$ - reject
 ^https?:\/\/(?:h\.app\.coc|clientaccess|app)\.10086\.cn(?::443)?\/biz-orange\/DN\/emotionMarket\/?(?:\?[^#]*)?$ - reject
 ^https?:\/\/v\.icbc\.com\.cn\/userfiles\/Resources\/WAP\/advertisement\/[^?#]+ - reject-200
