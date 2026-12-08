@@ -65,7 +65,7 @@ function run(request, response) {
   const tag = `[CMCC ${target.label}]`;
   if (!response) {
     console.log(`${tag} request matched`);
-    return {};
+    return target === startup ? { response: emptyStartup } : {};
   }
   const status = responseStatus(response);
   if (status && (status < 200 || status >= 300)) {
