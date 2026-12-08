@@ -65,9 +65,12 @@ function isSplash(response) {
 }
 
 if (isSplash($response)) {
-  // Let the app take its download-failure path instead of consuming an HTTP response.
-  console.log("[CMCC splash image] aborted 1242x2208");
-  $done({ abort: true });
+  console.log("[CMCC splash image] blocked 1242x2208");
+  $done({
+    status: 404,
+    headers: { "Cache-Control": "no-store", "Content-Length": "0" },
+    body: new Uint8Array(0),
+  });
 } else {
   $done({});
 }
