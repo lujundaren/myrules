@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-08 08:22:35 UTC",
+  "updated": "2026-12-08 08:27:01 UTC",
   "source_hashes": {
     "modules/AWAvenue_WeChat.sgmodule": "c25dd7ffa64a6b4a22b30718aeb0b2449f4e0cdae54b8a8298657de658733270",
     "modules/WeChatMiniPrograms.sgmodule": "f01fa07601d3d83a772dd2e054bc96366ba3a754b071dad61ee44326b3a34012",
@@ -79,7 +79,7 @@
     "https://raw.githubusercontent.com/lujundaren/myrules/main/scripts/mcd-ad-response.js": "221bd28f3cd811c8c0796e611c850edb0fccba6acad3816cc3e719d16d3357f9",
     "https://raw.githubusercontent.com/lujundaren/myrules/main/scripts/taobao-flash.js": "45886aa27f745c4d7f8bda2d468dbabe4588602a1dcf264eac0a1019c0bf3cda",
     "https://raw.githubusercontent.com/lujundaren/myrules/7e42e7bd0ad9f862f1029a0b511c8b8d6a6809b4/scripts/cmcc-splash-image.js": "7c8339bf3e486ab10b07debc539da89d7e991d1ec62122c12464d057e433d3ee",
-    "https://raw.githubusercontent.com/lujundaren/myrules/main/scripts/cmcc-start-ads.js": "cfb9be1b8b940f92b52c96f82e98dcfa5ea569cbf273a7755723d913fee21bb4",
+    "https://raw.githubusercontent.com/lujundaren/myrules/main/scripts/cmcc-start-ads.js": "aeb722d745a5d2142e3a9106019961d8dcb70241dcaa1e499ba2303485cc31b2",
     "https://raw.githubusercontent.com/lujundaren/myrules/main/scripts/jd.js": "bfd093a10a63f9747750f73883c282f461983cffa5eba82f4b0eead19dcbe86d",
     "https://raw.githubusercontent.com/lujundaren/myrules/main/scripts/taobao-splash.js": "77ea0a9697628d697fe59b7d5d5c075b04f59a81d4baf5f3a769072ce3985f02",
     "https://raw.githubusercontent.com/lujundaren/myrules/main/scripts/pinduoduo.js": "16fa1650d00fb67a423a21b314553ca7d2addd865ce6547755eb1859a24fea05",
