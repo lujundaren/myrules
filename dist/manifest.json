@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-08 07:00:17 UTC",
+  "generated": "2026-12-08 08:00:00 UTC",
   "sources_ok": 49,
   "sources_total": 49,
   "mitm_hosts": [
@@ -131,6 +131,7 @@
     "h.app.coc.10086.cn",
     "m.sd.10086.cn",
     "res.app.coc.10086.cn",
+    "client.app.coc.10086.cn",
     "v.icbc.com.cn",
     "api-marketing.zhinengxiyifang.cn",
     "adsoss.zhinengxiyifang.cn",
