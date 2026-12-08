@@ -14,7 +14,7 @@ DOMAIN,display2-sc.miguvideo.com,REJECT,pre-matching
 ^https?:\/\/m\.sd\.10086\.cn(?::443)?\/zapi\/app_common\/homeWelcome\/welcome\.do(?:\?[^#]*)?$ - reject-200
 
 # 仅拦截真机冷启动日志中核对过画面的全国版开屏图。
-^https?:\/\/res\.app\.coc\.10086\.cn(?::443)?\/qwhdcdn_cmcc-cs_cn\/prd-mgcenter\/(?:bb35be41221c4a64b427d6db05105982|917f8b6dda5942cdb11d00f8806526b8|ebdb98677f6342f9a056dd78f8700d6f|306cd97da80746f5b969b20c6616e4d4)\.jpg(?:\?[^#]*)?$ - reject
+^https?:\/\/res\.app\.coc\.10086\.cn(?::443)?\/qwhdcdn_cmcc-cs_cn\/prd-mgcenter\/(?:bb35be41221c4a64b427d6db05105982|917f8b6dda5942cdb11d00f8806526b8|ebdb98677f6342f9a056dd78f8700d6f|306cd97da80746f5b969b20c6616e4d4|766118f4182f4f2c8ef97712abf2acb1)\.jpg(?:\?[^#]*)?$ - reject
 
 # 首页广告列表与营销悬浮窗
 ^https?:\/\/(?:clientaccess|app)\.10086\.cn(?::443)?\/biz-orange\/DN\/explorePage\/getAdverList\/?(?:\?[^#]*)?$ - reject
