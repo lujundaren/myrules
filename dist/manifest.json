@@ -1,7 +1,7 @@
 {
-  "generated": "2026-12-08 06:42:37 UTC",
-  "sources_ok": 50,
-  "sources_total": 50,
+  "generated": "2026-12-08 06:43:45 UTC",
+  "sources_ok": 49,
+  "sources_total": 49,
   "mitm_hosts": [
     "-i.vip.iqiyi.com",
     "-redirector*.googlevideo.com",
@@ -68,10 +68,8 @@
     "mobile-pic.cache.iciba.com",
     "api.club.lenovo.cn",
     "oxadmin.cp.com.cn",
-    "aweme.snssdk.com",
-    "api*-normal*.amemv.com",
-    "api*-core*.amemv.com",
     "*.pstatp.com",
+    "amemv.com",
     "musical.com",
     "snssdk.com",
     "tiktokv.com",
@@ -223,10 +221,6 @@
     },
     {
       "url": "https://raw.githubusercontent.com/lujundaren/myrules/main/scripts/baidu-netdisk.js",
-      "host": "raw.githubusercontent.com"
-    },
-    {
-      "url": "https://raw.githubusercontent.com/lujundaren/myrules/main/scripts/douyin.js",
       "host": "raw.githubusercontent.com"
     },
     {
