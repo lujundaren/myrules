@@ -2,6 +2,15 @@
 const route = /^https?:\/\/(?:clientaccess|h\.app\.coc|app|client\.app\.coc)\.10086\.cn(?::443)?\/biz-orange\/DN\/(init\/startInit|homePage\/getPopupInfo)\/?(?:\?[^#]*)?$/;
 const startup = { label: "startInit", fields: ["startImgInfo"], removed: "startImgInfo" };
 const popup = { label: "getPopupInfo", fields: ["picPopUpList", "dropsAdver"], removed: "popup ad fields" };
+const emptyStartup = {
+  status: 200,
+  headers: {
+    "Cache-Control": "no-store",
+    "Content-Length": "1",
+    "Content-Type": "application/json;charset=UTF-8",
+  },
+  body: " ",
+};
 
 function isObject(value) {
   return value !== null && typeof value === "object" && !Array.isArray(value);
@@ -65,7 +74,7 @@ function run(request, response) {
   }
   if (typeof response.body !== "string" || !response.body) {
     console.log(`${tag} no text body`);
-    return {};
+    return target === startup ? emptyStartup : {};
   }
 
   let body;
@@ -73,7 +82,7 @@ function run(request, response) {
     body = JSON.parse(response.body.replace(/^\uFEFF/, ""));
   } catch {
     console.log(`${tag} non-JSON body`);
-    return {};
+    return target === startup ? emptyStartup : {};
   }
   const state = { opaque: false };
   if (filterEnvelope(body, target.fields, state)) {
