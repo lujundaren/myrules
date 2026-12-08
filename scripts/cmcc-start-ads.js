@@ -1,80 +1,88 @@
-// China Mobile 12.5.6 uses different ad fields for startInit and getPopupInfo.
-// The diagnostics omit the URL, headers, identifiers, and response body.
+// Filter the startup and home-popup payloads before the app creates its native views.
+const route = /^https?:\/\/(?:clientaccess|h\.app\.coc|app)\.10086\.cn(?::443)?\/biz-orange\/DN\/(init\/startInit|homePage\/getPopupInfo)\/?(?:\?[^#]*)?$/;
+const startup = { label: "startInit", fields: ["startImgInfo"], removed: "startImgInfo" };
+const popup = { label: "getPopupInfo", fields: ["picPopUpList", "dropsAdver"], removed: "popup ad fields" };
+
 function isObject(value) {
   return value !== null && typeof value === "object" && !Array.isArray(value);
 }
 
-function clearAdFields(container, fields) {
-  if (!isObject(container)) return false;
+function responseStatus(response) {
+  const status = response.statusCode ?? response.status;
+  if (typeof status === "number") return status;
+  return Number(/^(?:HTTP\/[\d.]+ +)?(\d{3})(?: |$)/i.exec(String(status))?.[1]) || 0;
+}
 
+function filterEnvelope(container, fields, state, depth = 0) {
+  if (!isObject(container)) return false;
   let changed = false;
+
   for (const field of fields) {
     if (!Object.prototype.hasOwnProperty.call(container, field)) continue;
     delete container[field];
     changed = true;
   }
-  return changed;
-}
+  // Follow protocol envelopes only. Nested business objects are left alone.
+  if (depth >= 3) return changed;
+  if (filterEnvelope(container.data, fields, state, depth + 1)) changed = true;
 
-function parseEnvelope(payload) {
-  if (!payload.trimStart().startsWith("{")) return null;
-  try {
-    return JSON.parse(payload);
-  } catch {
-    return null;
+  const payload = container.rspBody;
+  if (typeof payload !== "string") {
+    return filterEnvelope(payload, fields, state, depth + 1) || changed;
   }
-}
+  if (!payload.trim()) return changed;
 
-function clearResponseBody(parent, fields) {
-  if (!isObject(parent)) return false;
-  const payload = parent.rspBody;
-  if (typeof payload !== "string") return clearAdFields(payload, fields);
-
-  // Preserve string encoding when the envelope carries a serialized JSON object.
-  const decoded = parseEnvelope(payload);
-  if (!clearAdFields(decoded, fields)) return false;
-  parent.rspBody = JSON.stringify(decoded);
+  let decoded;
+  try {
+    decoded = JSON.parse(payload);
+  } catch {
+    state.opaque = true;
+    return changed;
+  }
+  if (!isObject(decoded)) {
+    state.opaque = true;
+    return changed;
+  }
+  if (!filterEnvelope(decoded, fields, state, depth + 1)) return changed;
+  container.rspBody = JSON.stringify(decoded);
   return true;
 }
 
-function filterResponse(body, fields, logTag) {
-  if (typeof body !== "string" || !body) {
-    console.log(`${logTag} no text body`);
+function run(request, response) {
+  const matched = route.exec(request?.url);
+  if (!matched) return {};
+
+  const target = matched[1] === "init/startInit" ? startup : popup;
+  const tag = `[CMCC ${target.label}]`;
+  if (!response) {
+    console.log(`${tag} request matched`);
+    return {};
+  }
+  const status = responseStatus(response);
+  if (status && (status < 200 || status >= 300)) {
+    console.log(`${tag} bypassed HTTP failure`);
+    return {};
+  }
+  if (typeof response.body !== "string" || !response.body) {
+    console.log(`${tag} no text body`);
     return {};
   }
 
+  let body;
   try {
-    const response = JSON.parse(body);
-    const changed = [
-      clearAdFields(response, fields),
-      clearAdFields(response?.data, fields),
-      clearResponseBody(response, fields),
-      clearResponseBody(response?.data, fields),
-    ].some(Boolean);
-
-    if (changed) {
-      const label = fields.length === 1 ? fields[0] : "popup ad fields";
-      console.log(`${logTag} removed ${label}`);
-      return { body: JSON.stringify(response) };
-    }
-
-    const hasOpaqueEnvelope = [response?.rspBody, response?.data?.rspBody]
-      .some(payload => typeof payload === "string" && payload.trim() && !parseEnvelope(payload));
-    console.log(hasOpaqueEnvelope ? `${logTag} opaque rspBody` : `${logTag} no ${fields.join("/")}`);
-    return {};
+    body = JSON.parse(response.body.replace(/^\uFEFF/, ""));
   } catch {
-    console.log(`${logTag} non-JSON body`);
+    console.log(`${tag} non-JSON body`);
     return {};
   }
+  const state = { opaque: false };
+  if (filterEnvelope(body, target.fields, state)) {
+    console.log(`${tag} removed ${target.removed}`);
+    return { body: JSON.stringify(body) };
+  }
+  console.log(state.opaque ? `${tag} opaque rspBody` : `${tag} no ${target.fields.join("/")}`);
+  return {};
 }
 
-if (typeof $response === "undefined") {
-  console.log("[CMCC startInit] request matched");
-  $done({});
-} else {
-  const isHomePopup = typeof $request !== "undefined" &&
-    /\/homePage\/getPopupInfo\/?(?:\?[^#]*)?$/.test($request?.url);
-  const fields = isHomePopup ? ["picPopUpList", "dropsAdver"] : ["startImgInfo"];
-  const logTag = isHomePopup ? "[CMCC getPopupInfo]" : "[CMCC startInit]";
-  $done(filterResponse($response.body, fields, logTag));
-}
+$done(run(typeof $request === "undefined" ? null : $request,
+  typeof $response === "undefined" ? null : $response));
