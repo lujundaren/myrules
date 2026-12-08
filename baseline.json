@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-08 06:26:19 UTC",
+  "updated": "2026-12-08 06:27:02 UTC",
   "source_hashes": {
     "modules/AWAvenue_WeChat.sgmodule": "c25dd7ffa64a6b4a22b30718aeb0b2449f4e0cdae54b8a8298657de658733270",
     "modules/WeChatMiniPrograms.sgmodule": "f01fa07601d3d83a772dd2e054bc96366ba3a754b071dad61ee44326b3a34012",
@@ -37,7 +37,7 @@
     "modules/McDonalds.sgmodule": "159bf668e1bd901abc82131cae1eb97c10d30a8a75ab813e428b0cf989351ecf",
     "modules/TaobaoFlash.sgmodule": "6005ac6cd3df3f7f22e14d82704b04fa265fe63aa17cbe39e7fbb64a6554af05",
     "modules/ChinaUnicom.sgmodule": "cb2c1920f119df4d871ac77dbb5e9392a798a2c83c17e21fab30ad6dc12b2cd9",
-    "modules/ChinaMobileSplash.sgmodule": "66dea67cf75402d17bf519f81ae52d8df6ec363d57f278784ac891bf60799478",
+    "modules/ChinaMobileSplash.sgmodule": "55e20e7484339feab8b044ad0a2637fe00253de73fe6a29fdca1e391459a071e",
     "modules/UnionPayCloudPay.sgmodule": "d0f06f9b6faff86087bb6d66bc5efe8e7222974d8e39209c2fdaf6ba1e279e92",
     "modules/ICBC.sgmodule": "f2ffe7e4b16f09fa848205db6a1c8194a137827422a1279d5c3185c76344f85a",
     "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Shadowrocket/module/split/partU/UJing.srmodule": "b956be3c85dd70193828afc0df1cab0682a68ebdd905a7ff3ed7868bc1d1272b",
@@ -80,7 +80,7 @@
     "https://raw.githubusercontent.com/lujundaren/myrules/main/scripts/moji.js": "5a88bc64c47d122d374f188f84df7aca3102ce45daffadc31dd741ee70e03c82",
     "https://raw.githubusercontent.com/lujundaren/myrules/main/scripts/mcd-ad-response.js": "221bd28f3cd811c8c0796e611c850edb0fccba6acad3816cc3e719d16d3357f9",
     "https://raw.githubusercontent.com/lujundaren/myrules/main/scripts/taobao-flash.js": "45886aa27f745c4d7f8bda2d468dbabe4588602a1dcf264eac0a1019c0bf3cda",
-    "https://raw.githubusercontent.com/lujundaren/myrules/main/scripts/cmcc-splash-image.js": "242856e8b5fb373d952015fd990b05fc06c921dd89205ea708b251a333c7978b",
+    "https://raw.githubusercontent.com/lujundaren/myrules/e087e3e657d61901e7f5944cf9b3f74bc4ad3d20/scripts/cmcc-splash-image.js": "242856e8b5fb373d952015fd990b05fc06c921dd89205ea708b251a333c7978b",
     "https://raw.githubusercontent.com/lujundaren/myrules/main/scripts/cmcc-start-ads.js": "75c60a972f43c4d67e3894ad20a98c932af49728dfb46ae77d382d0002ab3639",
     "https://raw.githubusercontent.com/lujundaren/myrules/main/scripts/jd.js": "bfd093a10a63f9747750f73883c282f461983cffa5eba82f4b0eead19dcbe86d",
     "https://raw.githubusercontent.com/lujundaren/myrules/main/scripts/taobao-splash.js": "77ea0a9697628d697fe59b7d5d5c075b04f59a81d4baf5f3a769072ce3985f02",
