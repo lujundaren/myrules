@@ -2,14 +2,25 @@
 const route = /^https?:\/\/(?:clientaccess|h\.app\.coc|app|client\.app\.coc)\.10086\.cn(?::443)?\/biz-orange\/DN\/(init\/startInit|homePage\/getPopupInfo)\/?(?:\?[^#]*)?$/;
 const startup = { label: "startInit", fields: ["startImgInfo"], removed: "startImgInfo" };
 const popup = { label: "getPopupInfo", fields: ["picPopUpList", "dropsAdver"], removed: "popup ad fields" };
+const emptyStartupBody = JSON.stringify({
+  startInitSucceed: 1,
+  startImgInfo: {
+    jumpText: "",
+    showSeconds: "0",
+    startImgurl: "",
+    videoActionUrl: "",
+    videoJumpText: "",
+    videoUrl: "",
+  },
+});
 const emptyStartup = {
   status: 200,
   headers: {
     "Cache-Control": "no-store",
-    "Content-Length": "1",
+    "Content-Length": String(emptyStartupBody.length),
     "Content-Type": "application/json;charset=UTF-8",
   },
-  body: " ",
+  body: emptyStartupBody,
 };
 
 function isObject(value) {
