@@ -1,5 +1,5 @@
 // Filter the startup and home-popup payloads before the app creates its native views.
-const route = /^https?:\/\/(?:clientaccess|h\.app\.coc|app)\.10086\.cn(?::443)?\/biz-orange\/DN\/(init\/startInit|homePage\/getPopupInfo)\/?(?:\?[^#]*)?$/;
+const route = /^https?:\/\/(?:clientaccess|h\.app\.coc|app|client\.app\.coc)\.10086\.cn(?::443)?\/biz-orange\/DN\/(init\/startInit|homePage\/getPopupInfo)\/?(?:\?[^#]*)?$/;
 const startup = { label: "startInit", fields: ["startImgInfo"], removed: "startImgInfo" };
 const popup = { label: "getPopupInfo", fields: ["picPopUpList", "dropsAdver"], removed: "popup ad fields" };
 

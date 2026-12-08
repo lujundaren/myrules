@@ -1,5 +1,5 @@
 #!name=中国移动开屏与首页弹窗过滤
-#!desc=过滤全国版及山东版开屏广告、全国版首页推广弹窗及咪咕广告投放。
+#!desc=过滤全国版及山东版开屏广告、全国版首页推广弹窗及咪咕广告投放，并在启动配置响应阶段清理开屏容器。
 #!category=去广告
 
 # https://github.com/fmz200/wool_scripts/blob/main/Shadowrocket/module/split/partZ/ChinaMobile.srmodule
@@ -17,8 +17,8 @@ DOMAIN,display2-sc.miguvideo.com,REJECT,pre-matching
 ^https?:\/\/res\.app\.coc\.10086\.cn(?::443)?\/qwhdcdn_cmcc-cs_cn\/prd-mgcenter\/(?:bb35be41221c4a64b427d6db05105982|917f8b6dda5942cdb11d00f8806526b8|ebdb98677f6342f9a056dd78f8700d6f|306cd97da80746f5b969b20c6616e4d4|766118f4182f4f2c8ef97712abf2acb1|57a8d81719074f589e300a906d3d1626|ced42ea5caaa426ba0eca2f01bb44eb7|d81f082d9ff2411aa48a9ba422dc4f2b)\.jpg(?:\?[^#]*)?$ - reject
 
 # 首页广告列表与营销悬浮窗
-^https?:\/\/(?:clientaccess|app)\.10086\.cn(?::443)?\/biz-orange\/DN\/explorePage\/getAdverList\/?(?:\?[^#]*)?$ - reject
-^https?:\/\/(?:h\.app\.coc|clientaccess|app)\.10086\.cn(?::443)?\/biz-orange\/DN\/emotionMarket\/?(?:\?[^#]*)?$ - reject
+^https?:\/\/(?:clientaccess|app|client\.app\.coc)\.10086\.cn(?::443)?\/biz-orange\/DN\/explorePage\/getAdverList\/?(?:\?[^#]*)?$ - reject
+^https?:\/\/(?:h\.app\.coc|clientaccess|app|client\.app\.coc)\.10086\.cn(?::443)?\/biz-orange\/DN\/emotionMarket\/?(?:\?[^#]*)?$ - reject
 
 [Map Local]
 # 30481 广告列表使用 App 的成功响应格式。
@@ -28,11 +28,11 @@ DOMAIN,display2-sc.miguvideo.com,REJECT,pre-matching
 # 轮换开屏图。只检查此目录的 JPEG 路径，按真实 JPEG 或 WebP 画布尺寸判断。
 ChinaMobile.SplashImage = type=http-response,pattern=^https?:\/\/res\.app\.coc\.10086\.cn(?::443)?\/qwhdcdn_cmcc-cs_cn\/prd-mgcenter\/[0-9a-f]{32}\.jpe?g(?:\?[^#]*)?$,requires-body=1,binary-body-mode=1,max-size=2097152,timeout=5,script-path=https://raw.githubusercontent.com/lujundaren/myrules/7e42e7bd0ad9f862f1029a0b511c8b8d6a6809b4/scripts/cmcc-splash-image.js
 # 分别记录启动请求和响应处理结果，只移除客户端读取的开屏配置字段。
-ChinaMobile.StartAdRequest = type=http-request,pattern=^https?:\/\/(?:clientaccess|h\.app\.coc|app)\.10086\.cn(?::443)?\/biz-orange\/DN\/init\/startInit\/?(?:\?[^#]*)?$,timeout=5,script-path=https://raw.githubusercontent.com/lujundaren/myrules/main/scripts/cmcc-start-ads.js
-ChinaMobile.StartAd = type=http-response,pattern=^https?:\/\/(?:clientaccess|h\.app\.coc|app)\.10086\.cn(?::443)?\/biz-orange\/DN\/init\/startInit\/?(?:\?[^#]*)?$,requires-body=1,max-size=0,timeout=5,script-path=https://raw.githubusercontent.com/lujundaren/myrules/main/scripts/cmcc-start-ads.js
+ChinaMobile.StartAdRequest = type=http-request,pattern=^https?:\/\/(?:clientaccess|h\.app\.coc|app|client\.app\.coc)\.10086\.cn(?::443)?\/biz-orange\/DN\/init\/startInit\/?(?:\?[^#]*)?$,timeout=5,script-path=https://raw.githubusercontent.com/lujundaren/myrules/main/scripts/cmcc-start-ads.js
+ChinaMobile.StartAd = type=http-response,pattern=^https?:\/\/(?:clientaccess|h\.app\.coc|app|client\.app\.coc)\.10086\.cn(?::443)?\/biz-orange\/DN\/init\/startInit\/?(?:\?[^#]*)?$,requires-body=1,max-size=0,timeout=5,script-path=https://raw.githubusercontent.com/lujundaren/myrules/main/scripts/cmcc-start-ads.js
 # BousCode.json 的 30315，移除营销弹窗字段，保留业务提醒。
-ChinaMobile.HomePopup = type=http-response,pattern=^https?:\/\/(?:clientaccess|h\.app\.coc|app)\.10086\.cn(?::443)?\/biz-orange\/DN\/homePage\/getPopupInfo\/?(?:\?[^#]*)?$,requires-body=1,max-size=0,timeout=5,script-path=https://raw.githubusercontent.com/lujundaren/myrules/main/scripts/cmcc-start-ads.js
+ChinaMobile.HomePopup = type=http-response,pattern=^https?:\/\/(?:clientaccess|h\.app\.coc|app|client\.app\.coc)\.10086\.cn(?::443)?\/biz-orange\/DN\/homePage\/getPopupInfo\/?(?:\?[^#]*)?$,requires-body=1,max-size=0,timeout=5,script-path=https://raw.githubusercontent.com/lujundaren/myrules/main/scripts/cmcc-start-ads.js
 
 [MITM]
-# 核心网关 client.app.coc.10086.cn 曾因证书固定影响话费和余量查询。
-hostname = %APPEND% clientaccess.10086.cn, app.10086.cn, h.app.coc.10086.cn, m.sd.10086.cn, res.app.coc.10086.cn,client.app.coc.10086.cn
+# 只解密广告配置、页面拦截和素材链路；旧版“核心网关证书固定”判断不沿用。
+hostname = %APPEND% clientaccess.10086.cn, client.app.coc.10086.cn, app.10086.cn, h.app.coc.10086.cn, m.sd.10086.cn, res.app.coc.10086.cn, img.app.coc.10086.cn, wap.js.10086.cn, gd.10086.cn, gx.10086.cn, aikanvod.miguvideo.com, dsp.aikan.miguvideo.com, display-sc.miguvideo.com, display2-sc.miguvideo.com, ad.mcloud.139.com
