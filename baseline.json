@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-07 01:11:36 UTC",
+  "updated": "2026-12-08 06:15:55 UTC",
   "source_hashes": {
     "modules/AWAvenue_WeChat.sgmodule": "c25dd7ffa64a6b4a22b30718aeb0b2449f4e0cdae54b8a8298657de658733270",
     "modules/WeChatMiniPrograms.sgmodule": "f01fa07601d3d83a772dd2e054bc96366ba3a754b071dad61ee44326b3a34012",
@@ -37,7 +37,7 @@
     "modules/McDonalds.sgmodule": "159bf668e1bd901abc82131cae1eb97c10d30a8a75ab813e428b0cf989351ecf",
     "modules/TaobaoFlash.sgmodule": "6005ac6cd3df3f7f22e14d82704b04fa265fe63aa17cbe39e7fbb64a6554af05",
     "modules/ChinaUnicom.sgmodule": "cb2c1920f119df4d871ac77dbb5e9392a798a2c83c17e21fab30ad6dc12b2cd9",
-    "modules/ChinaMobileSplash.sgmodule": "55d4c971e94359ee41b91fc0da98aab8921264223705d1f3d5e5584027a6332e",
+    "modules/ChinaMobileSplash.sgmodule": "9c560ff449fdfbd0d2950b1dc5b7a45d44feb98a3ebb1bc0cd99138ef8de7c0a",
     "modules/UnionPayCloudPay.sgmodule": "d0f06f9b6faff86087bb6d66bc5efe8e7222974d8e39209c2fdaf6ba1e279e92",
     "modules/ICBC.sgmodule": "f2ffe7e4b16f09fa848205db6a1c8194a137827422a1279d5c3185c76344f85a",
     "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Shadowrocket/module/split/partU/UJing.srmodule": "b956be3c85dd70193828afc0df1cab0682a68ebdd905a7ff3ed7868bc1d1272b",
