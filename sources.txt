@@ -82,6 +82,7 @@ https://raw.githubusercontent.com/fmz200/wool_scripts/main/Shadowrocket/module/s
 
 # ----------------- 5. 影音媒体与视听娱乐 -----------------
 # 抖音：过滤独立广告接口和推荐流中的明确广告标记
+# 原抖音 / 字节跳动模块（fmz200）：https://raw.githubusercontent.com/fmz200/wool_scripts/main/Shadowrocket/module/split/partZ/ByteDance.srmodule
 modules/Douyin.sgmodule
 
 # 字节跳动：通用广告域名与其他产品过滤
