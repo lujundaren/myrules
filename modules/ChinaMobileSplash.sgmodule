@@ -13,8 +13,11 @@ DOMAIN,display2-sc.miguvideo.com,REJECT,pre-matching
 # 山东版开屏
 ^https?:\/\/m\.sd\.10086\.cn(?::443)?\/zapi\/app_common\/homeWelcome\/welcome\.do(?:\?[^#]*)?$ - reject-200
 
-# 仅拦截真机冷启动日志中核对过画面的全国版开屏图。
-^https?:\/\/res\.app\.coc\.10086\.cn(?::443)?\/qwhdcdn_cmcc-cs_cn\/prd-mgcenter\/(?:bb35be41221c4a64b427d6db05105982|917f8b6dda5942cdb11d00f8806526b8|ebdb98677f6342f9a056dd78f8700d6f|306cd97da80746f5b969b20c6616e4d4|766118f4182f4f2c8ef97712abf2acb1|57a8d81719074f589e300a906d3d1626|ced42ea5caaa426ba0eca2f01bb44eb7|d81f082d9ff2411aa48a9ba422dc4f2b)\.jpg(?:\?[^#]*)?$ - reject
+# 仅拦截真机冷启动日志中核对过画面的全国版开屏图，覆盖主资源域和备用图片域。
+^https?:\/\/(?:res|img)\.app\.coc\.10086\.cn(?::443)?\/qwhdcdn_cmcc-cs_cn\/prd-mgcenter\/(?:bb35be41221c4a64b427d6db05105982|917f8b6dda5942cdb11d00f8806526b8|ebdb98677f6342f9a056dd78f8700d6f|306cd97da80746f5b969b20c6616e4d4|766118f4182f4f2c8ef97712abf2acb1|57a8d81719074f589e300a906d3d1626|ced42ea5caaa426ba0eca2f01bb44eb7|d81f082d9ff2411aa48a9ba422dc4f2b)\.jpg(?:\?[^#]*)?$ - reject
+
+# 广告 SDK 开关与初始化请求：直接拒绝，避免图片失败后仍创建空白广告容器。
+^https?:\/\/h\.app\.coc\.10086\.cn(?::443)?\/ngpsie\/psieappaiddsdkserver\/merger\/getSwitchAndInitList\/?(?:\?[^#]*)?$ - reject
 
 # 首页广告列表与营销悬浮窗
 ^https?:\/\/(?:clientaccess|app|client\.app\.coc)\.10086\.cn(?::443)?\/biz-orange\/DN\/explorePage\/getAdverList\/?(?:\?[^#]*)?$ - reject
@@ -27,6 +30,7 @@ DOMAIN,display2-sc.miguvideo.com,REJECT,pre-matching
 [Script]
 # 轮换开屏图。只检查此目录的 JPEG 路径，按真实 JPEG 或 WebP 画布尺寸判断。
 ChinaMobile.SplashImage = type=http-response,pattern=^https?:\/\/res\.app\.coc\.10086\.cn(?::443)?\/qwhdcdn_cmcc-cs_cn\/prd-mgcenter\/[0-9a-f]{32}\.jpe?g(?:\?[^#]*)?$,requires-body=1,binary-body-mode=1,max-size=2097152,timeout=5,script-path=https://raw.githubusercontent.com/lujundaren/myrules/7e42e7bd0ad9f862f1029a0b511c8b8d6a6809b4/scripts/cmcc-splash-image.js
+ChinaMobile.SplashImageFallback = type=http-response,pattern=^https?:\/\/img\.app\.coc\.10086\.cn(?::443)?\/qwhdcdn_cmcc-cs_cn\/prd-mgcenter\/[0-9a-f]{32}\.jpe?g(?:\?[^#]*)?$,requires-body=1,binary-body-mode=1,max-size=2097152,timeout=5,script-path=https://raw.githubusercontent.com/lujundaren/myrules/7e42e7bd0ad9f862f1029a0b511c8b8d6a6809b4/scripts/cmcc-splash-image.js
 # 分别记录启动请求和响应处理结果，只移除客户端读取的开屏配置字段。
 ChinaMobile.StartAdRequest = type=http-request,pattern=^https?:\/\/(?:clientaccess|h\.app\.coc|app|client\.app\.coc)\.10086\.cn(?::443)?\/biz-orange\/DN\/init\/startInit\/?(?:\?[^#]*)?$,timeout=5,script-path=https://raw.githubusercontent.com/lujundaren/myrules/main/scripts/cmcc-start-ads.js
 ChinaMobile.StartAd = type=http-response,pattern=^https?:\/\/(?:clientaccess|h\.app\.coc|app|client\.app\.coc)\.10086\.cn(?::443)?\/biz-orange\/DN\/init\/startInit\/?(?:\?[^#]*)?$,requires-body=1,max-size=0,timeout=5,script-path=https://raw.githubusercontent.com/lujundaren/myrules/main/scripts/cmcc-start-ads.js
