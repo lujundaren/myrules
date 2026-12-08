@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-08 06:27:02 UTC",
+  "generated": "2026-12-08 06:29:23 UTC",
   "sources_ok": 50,
   "sources_total": 50,
   "mitm_hosts": [
@@ -266,7 +266,7 @@
       "host": "raw.githubusercontent.com"
     },
     {
-      "url": "https://raw.githubusercontent.com/lujundaren/myrules/e087e3e657d61901e7f5944cf9b3f74bc4ad3d20/scripts/cmcc-splash-image.js",
+      "url": "https://raw.githubusercontent.com/lujundaren/myrules/7e42e7bd0ad9f862f1029a0b511c8b8d6a6809b4/scripts/cmcc-splash-image.js",
       "host": "raw.githubusercontent.com"
     },
     {
