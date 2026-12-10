@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-09 04:06:18 UTC",
+  "generated": "2026-12-10 08:16:29 UTC",
   "sources_ok": 49,
   "sources_total": 49,
   "mitm_hosts": [
@@ -234,7 +234,7 @@
       "host": "raw.githubusercontent.com"
     },
     {
-      "url": "https://raw.githubusercontent.com/Keywos/rule/main/script/wy/js/wyres.js",
+      "url": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/wyy/wyy.js",
       "host": "raw.githubusercontent.com"
     },
     {
