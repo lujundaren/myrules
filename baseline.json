@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-10 08:16:29 UTC",
+  "updated": "2026-12-11 09:42:55 UTC",
   "source_hashes": {
     "modules/AWAvenue_WeChat.sgmodule": "c25dd7ffa64a6b4a22b30718aeb0b2449f4e0cdae54b8a8298657de658733270",
     "modules/WeChatMiniPrograms.sgmodule": "f01fa07601d3d83a772dd2e054bc96366ba3a754b071dad61ee44326b3a34012",
@@ -88,8 +88,7 @@
     "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/X/X_ads.js": "c6cd92e41ccc24cda6fbadcc3cefb1538294353ad809c40855cb1224f8bf2a6a",
     "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/reddit.js": "3178f057b758e8e5fa20477c8abde707fa367482f63553be833773dd33aec3ed",
     "https://raw.githubusercontent.com/VirgilClyne/GetSomeFries/main/js/TikTok.request.js": "5cfbb061cf783fe130c8c4a9dec482eef7294bd74ff1202942baf674d83bac51",
-    "https://raw.githubusercontent.com/VirgilClyne/GetSomeFries/main/js/TikTok.response.js": "23bc346b303e861cc6090e6d6bcad902c662ba8a53d5d46df1b0bbb77215d8f4",
-    "https://raw.githubusercontent.com/001ProMax/Surge/refs/heads/main/Script/Spotify.Crack.Dev.js": "e13a47f0c527065c5c4012e2a32b0e537ec113cb1d6c0ad7b6154aa31729adb4"
+    "https://raw.githubusercontent.com/VirgilClyne/GetSomeFries/main/js/TikTok.response.js": "23bc346b303e861cc6090e6d6bcad902c662ba8a53d5d46df1b0bbb77215d8f4"
   },
   "mitm_hosts": [
     "-i.vip.iqiyi.com",
