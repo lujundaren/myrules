@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-11 09:42:55 UTC",
+  "generated": "2026-12-12 08:37:00 UTC",
   "sources_ok": 49,
   "sources_total": 49,
   "mitm_hosts": [
@@ -174,15 +174,11 @@
       "host": "raw.githubusercontent.com"
     },
     {
-      "url": "https://raw.githubusercontent.com/kokoryh/Sparkle/refs/heads/master/dist/bilibili.protobuf.request.js",
-      "host": "raw.githubusercontent.com"
-    },
-    {
       "url": "https://raw.githubusercontent.com/kokoryh/Sparkle/refs/heads/master/dist/bilibili.json.js",
       "host": "raw.githubusercontent.com"
     },
     {
-      "url": "https://raw.githubusercontent.com/lujundaren/myrules/main/scripts/bilibili.protobuf.response.js",
+      "url": "https://raw.githubusercontent.com/lujundaren/myrules/main/scripts/bilibili.protobuf.response.js?v=20261212",
       "host": "raw.githubusercontent.com"
     },
     {

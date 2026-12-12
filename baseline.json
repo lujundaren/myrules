@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-11 09:42:55 UTC",
+  "updated": "2026-12-12 08:37:00 UTC",
   "source_hashes": {
     "modules/AWAvenue_WeChat.sgmodule": "c25dd7ffa64a6b4a22b30718aeb0b2449f4e0cdae54b8a8298657de658733270",
     "modules/WeChatMiniPrograms.sgmodule": "f01fa07601d3d83a772dd2e054bc96366ba3a754b071dad61ee44326b3a34012",
@@ -9,7 +9,7 @@
     "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Shadowrocket/module/split/partT/Tencent.srmodule": "9dbddbcee12de7cdd5dc26425ef18d7a210779af081e7e373c8f2e6ece800688",
     "modules/XinYueClub.sgmodule": "e9c9e963fda26ce8075fab095f98bb9ad2439a4b60af909780faf40afccf6e27",
     "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Shadowrocket/module/split/partB/Binance.srmodule": "4572fee9b7accfb5753f3cf870ac0de395f0cadf8a63a1a39f8aa68467738025",
-    "modules/Bilibili.sgmodule": "cdc574a67dadec67a3d4a0af8be1b990e0f85c63c72c78eff762b8f00b65be18",
+    "modules/Bilibili.sgmodule": "314a4f2dd0a1af184290a0b8baee221d9da71477d3cc0ee4cd9c88f5a92aff51",
     "modules/Xiaohongshu.sgmodule": "ab08d1bd5246787d76de04abb30b57b61d18cf10e48f8339bd08b37a1d20cb00",
     "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Shadowrocket/module/split/partZ/Zhihu.srmodule": "9589fcbf372da920831c3aba35fb0bdb2fa16ec1cb9469456b1432c72b7adab5",
     "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Shadowrocket/module/weibo.srmodule": "46e570c64e21258cd2c70ec4117d45ca00adbf6e0445a719ee1abd265686c2cc",
@@ -54,9 +54,8 @@
   "scripts": {
     "https://raw.githubusercontent.com/zZPiglet/Task/master/asset/UnblockURLinWeChat.js": "79098ac4d2eb7932c9b2b45ac7891469703626855e5d13ab4374af52cc48983e",
     "https://raw.githubusercontent.com/lujundaren/myrules/main/scripts/bilibili.js": "d349ad2d684ce51e6bfedc0fc01628f0260e8f04fe414f9798dc8f0c7b4158bf",
-    "https://raw.githubusercontent.com/kokoryh/Sparkle/refs/heads/master/dist/bilibili.protobuf.request.js": "7c0ae819cee7749888e99e82b15de89d7a0f98788f3df97459d1a8ae6706c2d9",
     "https://raw.githubusercontent.com/kokoryh/Sparkle/refs/heads/master/dist/bilibili.json.js": "1ad4d0a04f9f137d6348060eb078de31c398f32c209d56690ee5c57da37f392f",
-    "https://raw.githubusercontent.com/lujundaren/myrules/main/scripts/bilibili.protobuf.response.js": "05dc597ab0b3e8c28ae461c1ed678eba4fb61303ef6a13f378dbe033f2ef8d48",
+    "https://raw.githubusercontent.com/lujundaren/myrules/main/scripts/bilibili.protobuf.response.js?v=20261212": "387fd245205692b95dcdb8ffc095d5e1d7a77c9aa70eca7fbfc7aaabf1913524",
     "https://raw.githubusercontent.com/lujundaren/myrules/main/scripts/xiaohongshu-ads.js": "16de664ab6479fdd3e5f74702e0262aacce6daae856bbd670f1b45993dbacfc1",
     "https://github.com/fmz200/wool_scripts/raw/main/Scripts/xiaohongshu/xiaohongshu.js": "318d89bce1117edb26a93b383804e195649ec4674a04efa9e3ddb4ef7f34b498",
     "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/zhihu/zhihu.js": "544fd88207b9d7005bb5cf427a1994028f91a95a65fde3db72a501983bff99f4",
