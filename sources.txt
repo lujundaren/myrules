@@ -56,7 +56,7 @@ modules/Xiaohongshu.sgmodule
 https://raw.githubusercontent.com/fmz200/wool_scripts/main/Shadowrocket/module/split/partZ/Zhihu.srmodule
 
 # 新浪微博 (Weibo)：开屏全屏广告、时间线广告卡片与超话热门推广净化
-https://raw.githubusercontent.com/fmz200/wool_scripts/main/Shadowrocket/module/weibo.srmodule
+https://raw.githubusercontent.com/fmz200/wool_scripts/main/Shadowrocket/module/split/partW/WeiBo.srmodule
 
 # 豆瓣 (Douban)：开屏广告、书影音详情页商业推广卡片去除
 https://raw.githubusercontent.com/fmz200/wool_scripts/main/Shadowrocket/module/split/partD/Douban.srmodule
@@ -171,7 +171,7 @@ modules/ShiHuo.sgmodule
 modules/YouTubeAd.sgmodule
 
 # X / Twitter：信息流推广推文、赞助商广告净化
-https://raw.githubusercontent.com/fmz200/wool_scripts/main/Shadowrocket/module/XWebAds.srmodule
+https://raw.githubusercontent.com/fmz200/wool_scripts/main/Shadowrocket/module/split/partX/XWebAds.srmodule
 
 # Reddit：官方客户端信息流广告过滤与推广帖子清理
 https://raw.githubusercontent.com/fmz200/wool_scripts/main/Shadowrocket/module/split/partR/Reddit.srmodule
