@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-12 10:06:21 UTC",
-  "sources_ok": 49,
+  "generated": "2026-12-13 07:57:43 UTC",
+  "sources_ok": 47,
   "sources_total": 49,
   "mitm_hosts": [
     "-i.vip.iqiyi.com",
@@ -53,9 +53,6 @@
     "m-cloud.zhihu.com",
     "zhuanlan.zhihu.com",
     "link.zhihu.com",
-    "*.weibo.cn",
-    "*.weibo.com",
-    "weibo.com",
     "api.douban.com",
     "api.coolapk.com",
     "www.coolapk.com",
@@ -157,7 +154,6 @@
     "www.youtube.com",
     "s.youtube.com",
     "youtubei.googleapis.com",
-    "x.com",
     "gql.reddit.com",
     "gql-fed.reddit.com",
     "*.tiktokv.com",
@@ -192,26 +188,6 @@
     {
       "url": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/zhihu/zhihu.js",
       "host": "raw.githubusercontent.com"
-    },
-    {
-      "url": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/weibo/weibo_ads.js",
-      "host": "raw.githubusercontent.com"
-    },
-    {
-      "url": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/weibo/weibo_main.js",
-      "host": "raw.githubusercontent.com"
-    },
-    {
-      "url": "https://raw.githubusercontent.com/zmqcherish/proxy-script/main/weibo_launch.js",
-      "host": "raw.githubusercontent.com"
-    },
-    {
-      "url": "https://raw.githubusercontent.com/zmqcherish/proxy-script/main/weibo_main.js",
-      "host": "raw.githubusercontent.com"
-    },
-    {
-      "url": "https://github.com/fmz200/wool_scripts/raw/main/Scripts/weibo/weibo_vip.js",
-      "host": "github.com"
     },
     {
       "url": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/coolapk.js",
@@ -291,10 +267,6 @@
     },
     {
       "url": "https://raw.githubusercontent.com/Maasea/sgmodule/master/Script/Youtube/youtube.response.js",
-      "host": "raw.githubusercontent.com"
-    },
-    {
-      "url": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/X/X_ads.js",
       "host": "raw.githubusercontent.com"
     },
     {
