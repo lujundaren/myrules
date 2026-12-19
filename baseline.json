@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-18 22:45:41 UTC",
+  "updated": "2026-12-19 22:05:24 UTC",
   "source_hashes": {
     "modules/AWAvenue_WeChat.sgmodule": "c25dd7ffa64a6b4a22b30718aeb0b2449f4e0cdae54b8a8298657de658733270",
     "modules/WeChatMiniPrograms.sgmodule": "f01fa07601d3d83a772dd2e054bc96366ba3a754b071dad61ee44326b3a34012",
@@ -54,7 +54,7 @@
   "scripts": {
     "https://raw.githubusercontent.com/zZPiglet/Task/master/asset/UnblockURLinWeChat.js": "79098ac4d2eb7932c9b2b45ac7891469703626855e5d13ab4374af52cc48983e",
     "https://raw.githubusercontent.com/lujundaren/myrules/main/scripts/bilibili.js": "d349ad2d684ce51e6bfedc0fc01628f0260e8f04fe414f9798dc8f0c7b4158bf",
-    "https://raw.githubusercontent.com/kokoryh/Sparkle/refs/heads/master/dist/bilibili.json.js": "cf7b64d196a0a258957e5223434447fbe64e9bca82de3bfa4a624f84d672b4e2",
+    "https://raw.githubusercontent.com/kokoryh/Sparkle/refs/heads/master/dist/bilibili.json.js": "ffe3ebf040aae943cc25a21e86369d731f8a1d7aaa9c6029e98935406bcc289f",
     "https://raw.githubusercontent.com/lujundaren/myrules/main/scripts/bilibili.protobuf.response.js?v=20261212": "387fd245205692b95dcdb8ffc095d5e1d7a77c9aa70eca7fbfc7aaabf1913524",
     "https://raw.githubusercontent.com/lujundaren/myrules/main/scripts/xiaohongshu-ads.js": "16de664ab6479fdd3e5f74702e0262aacce6daae856bbd670f1b45993dbacfc1",
     "https://github.com/fmz200/wool_scripts/raw/main/Scripts/xiaohongshu/xiaohongshu.js": "318d89bce1117edb26a93b383804e195649ec4674a04efa9e3ddb4ef7f34b498",
