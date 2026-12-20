@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-19 22:05:24 UTC",
+  "generated": "2026-12-20 22:20:41 UTC",
   "sources_ok": 49,
   "sources_total": 49,
   "mitm_hosts": [
@@ -310,7 +310,7 @@
       "host": "raw.githubusercontent.com"
     },
     {
-      "url": "https://raw.githubusercontent.com/001ProMax/Surge/refs/heads/main/Script/Spotify.Crack.Dev.js",
+      "url": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/Spotify/Spotify.Crack.Dev.js",
       "host": "raw.githubusercontent.com"
     }
   ]

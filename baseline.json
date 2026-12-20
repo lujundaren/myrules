@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-19 22:05:24 UTC",
+  "updated": "2026-12-20 22:20:41 UTC",
   "source_hashes": {
     "modules/AWAvenue_WeChat.sgmodule": "c25dd7ffa64a6b4a22b30718aeb0b2449f4e0cdae54b8a8298657de658733270",
     "modules/WeChatMiniPrograms.sgmodule": "f01fa07601d3d83a772dd2e054bc96366ba3a754b071dad61ee44326b3a34012",
@@ -49,7 +49,7 @@
     "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Shadowrocket/module/split/partX/XWebAds.srmodule": "836eb821ce424813396c4c81b6174059671f334fdccca5155e6b1aca1675cfb8",
     "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Shadowrocket/module/split/partR/Reddit.srmodule": "be1b20730e37a16d51e3d6d1df9331008be6512907544d2867469e2b2c3aa3db",
     "https://raw.githubusercontent.com/VirgilClyne/GetSomeFries/main/modules/Fries.TikTok.sgmodule": "c95e7f4e96b10339a84b694d4becf6c1a7ce2671763d5a3b1469c3ed0a1477ea",
-    "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Shadowrocket/module/split/partS/Spotify.srmodule": "4580e324bf94aa998f97f44693eff1b507fe1e18f16c4cb3903cc902db0cb055"
+    "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Shadowrocket/module/split/partS/Spotify.srmodule": "d24a37428e41a3c7de1ea3a07b755a680a31fcf7fc55cf35b5131b06d0fe8730"
   },
   "scripts": {
     "https://raw.githubusercontent.com/zZPiglet/Task/master/asset/UnblockURLinWeChat.js": "79098ac4d2eb7932c9b2b45ac7891469703626855e5d13ab4374af52cc48983e",
@@ -87,7 +87,8 @@
     "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/X/X_ads.js": "c6cd92e41ccc24cda6fbadcc3cefb1538294353ad809c40855cb1224f8bf2a6a",
     "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/reddit.js": "3178f057b758e8e5fa20477c8abde707fa367482f63553be833773dd33aec3ed",
     "https://raw.githubusercontent.com/VirgilClyne/GetSomeFries/main/js/TikTok.request.js": "5cfbb061cf783fe130c8c4a9dec482eef7294bd74ff1202942baf674d83bac51",
-    "https://raw.githubusercontent.com/VirgilClyne/GetSomeFries/main/js/TikTok.response.js": "23bc346b303e861cc6090e6d6bcad902c662ba8a53d5d46df1b0bbb77215d8f4"
+    "https://raw.githubusercontent.com/VirgilClyne/GetSomeFries/main/js/TikTok.response.js": "23bc346b303e861cc6090e6d6bcad902c662ba8a53d5d46df1b0bbb77215d8f4",
+    "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/Spotify/Spotify.Crack.Dev.js": "e13a47f0c527065c5c4012e2a32b0e537ec113cb1d6c0ad7b6154aa31729adb4"
   },
   "mitm_hosts": [
     "-i.vip.iqiyi.com",
