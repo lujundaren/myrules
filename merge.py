@@ -5,13 +5,15 @@
 1. 读取 sources.txt 中的上游去广告模块源列表；
 2. 逐一拉取并解析段落（[Rule] / [URL Rewrite] / [Header Rewrite] / [Map Local] / [Script] / [MITM] 等）；
 3. 提取并规范化所有段落内容与 MITM 主机名，彻底清除 %APPEND% / %INSERT% 语法修饰符；
-4. 记录源与脚本的变更日志至 security-report.txt，不设阻断性限制；
+4. 记录源与脚本的变更日志至 security-report.txt，源或脚本缺失时停止发布；
 5. 去重并自动合并输出至 dist/merged.sgmodule 与 dist/manifest.json。
 """
 import hashlib
 import json
 import os
+import random
 import re
+import urllib.error
 import sys
 import time
 import urllib.parse
@@ -38,7 +40,7 @@ PREFERRED_ORDER = [
 HEADER_NAME = "去广告规则增强版"
 
 
-def fetch(url, retries=2, binary=False):
+def fetch(url, retries=5, binary=False):
     """带重试的网络请求获取函数"""
     last = None
     for i in range(retries):
@@ -49,8 +51,13 @@ def fetch(url, retries=2, binary=False):
                 return data if binary else data.decode("utf-8", "replace")
         except Exception as e:  # noqa: BLE001
             last = e
-            time.sleep(1.0 * (i + 1))
-    raise RuntimeError(f"fetch failed after {retries}: {last}")
+            if isinstance(e, urllib.error.HTTPError) and e.code not in (408, 429) and e.code < 500:
+                break
+            if i + 1 < retries:
+                delay = 2 ** (i + 1) + random.uniform(0, 2)
+                print(f"WARN: {url} {e}，{delay:.1f}s 后重试", file=sys.stderr)
+                time.sleep(delay)
+    raise RuntimeError(f"fetch failed after {i + 1}: {last}")
 
 
 def sha256(text):
@@ -201,12 +208,17 @@ def main():
     with open(SOURCES_FILE, encoding="utf-8") as f:
         urls = [l.strip() for l in f if l.strip() and not l.startswith("#")]
 
+    if not urls or len(set(urls)) != len(urls):
+        sys.exit("ERROR: 源列表为空或存在重复地址")
+
     buckets, seen = OrderedDict(), {}
     mitm_hosts = []
     enable_h2 = False
     source_hashes = {}
     script_urls = []
-    ok, failed = 0, []
+    ok = 0
+    valid_sections = {name.lower() for name in PREFERRED_ORDER} | {"mitm", "general"}
+
     def load_one_source(u):
         try:
             if u.startswith(("http://", "https://")):
@@ -215,21 +227,27 @@ def main():
                 local_path = os.path.join(ROOT, u) if not os.path.isabs(u) else u
                 with open(local_path, encoding="utf-8") as f:
                     t = f.read()
-            return u, t, None
+            if t.lstrip().lower().startswith(("<html", "<!doctype html")):
+                raise ValueError("源返回 HTML 页面")
+            sections = parse_sections(t)
+            if not any(any(not line.startswith((";", "//")) for line in lines)
+                       for name, lines in sections.items()
+                       if name.lower() in valid_sections):
+                raise ValueError("缺少有效模块段落")
+            return u, sections, sha256(t), None
         except Exception as e:  # noqa: BLE001
-            return u, None, str(e)
+            return u, None, None, str(e)
 
-    with ThreadPoolExecutor(max_workers=10) as pool:
+    with ThreadPoolExecutor(max_workers=4) as pool:
         fetched_sources = list(pool.map(load_one_source, urls))
 
-    for url, txt, err in fetched_sources:
-        if err or txt is None:
+    for url, sections, digest, err in fetched_sources:
+        if err:
             print(f"WARN: 源拉取失败 {url}\n      {err}", file=sys.stderr)
-            failed.append(url)
             continue
         ok += 1
-        source_hashes[url] = sha256(txt)
-        for name, lines in parse_sections(txt).items():
+        source_hashes[url] = digest
+        for name, lines in sections.items():
             if name.lower() == "mitm":
                 mitm_hosts += mitm_hosts_from(lines)
                 if any(re.match(r"^\s*h2\s*=\s*true", l, re.I) for l in lines):
@@ -246,8 +264,8 @@ def main():
                     seen[name].add(ln)
                     buckets[name].append(ln)
 
-    if ok == 0:
-        print("ERROR: 全部源拉取失败，保留旧产物", file=sys.stderr)
+    if ok != len(urls) or set(source_hashes) != set(urls):
+        print(f"ERROR: 有效源 {ok}/{len(urls)}，保留旧产物", file=sys.stderr)
         sys.exit(1)
 
     # 去重与优化 MITM 与 脚本列表
@@ -259,7 +277,7 @@ def main():
         entry = {"url": su, "host": host_of(su)}
         try:
             if "lujundaren/myrules/main/scripts/" in su:
-                rel = su.split("lujundaren/myrules/main/")[1]
+                rel = urllib.parse.urlsplit(su).path.split("lujundaren/myrules/main/")[1]
                 local_f = os.path.join(ROOT, rel)
                 if os.path.exists(local_f):
                     with open(local_f, encoding="utf-8") as f:
@@ -268,22 +286,27 @@ def main():
                     body = fetch(su)
             else:
                 body = fetch(su)
-            entry["body"] = body
+            if not body.strip() or body.lstrip().lower().startswith(("<html", "<!doctype html")):
+                raise ValueError("脚本为空或为 HTML 页面")
             h = sha256(body)
             return su, entry, h
         except Exception as e:  # noqa: BLE001
             entry["fetch_error"] = str(e)
             return su, entry, None
 
-    with ThreadPoolExecutor(max_workers=10) as pool:
+    with ThreadPoolExecutor(max_workers=4) as pool:
         fetched_scripts = list(pool.map(load_one_script, script_urls))
 
     scripts = []
     script_index = {}
     for su, entry, h in fetched_scripts:
         scripts.append(entry)
-        if h:
-            script_index[su] = h
+        if not h:
+            print(f"ERROR: 脚本拉取失败 {su} {entry['fetch_error']}", file=sys.stderr)
+            continue
+        script_index[su] = h
+    if set(script_index) != set(script_urls):
+        sys.exit("ERROR: 脚本校验未通过，保留旧产物")
 
     baseline = load_baseline()
     notes = diff_notes(baseline, source_hashes, script_index)
@@ -337,8 +360,6 @@ def main():
     print(f"    包含段落: {', '.join(ordered)} | MITM 主机: {len(mitm_hosts)} | 净化脚本: {len(scripts)}")
     if notes:
         print(f"    变更提示: {len(notes)} 条（见 security-report.txt）")
-    if failed:
-        print(f"    失败源 {len(failed)}: {failed}")
 
 
 if __name__ == "__main__":
