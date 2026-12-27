@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-26 22:46:41 UTC",
+  "generated": "2026-12-27 11:57:22 UTC",
   "sources_ok": 49,
   "sources_total": 49,
   "mitm_hosts": [
@@ -170,7 +170,7 @@
       "host": "raw.githubusercontent.com"
     },
     {
-      "url": "https://raw.githubusercontent.com/lujundaren/myrules/main/scripts/bilibili.js",
+      "url": "https://raw.githubusercontent.com/lujundaren/myrules/main/scripts/bilibili.js?v=20261227",
       "host": "raw.githubusercontent.com"
     },
     {
