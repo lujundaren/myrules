@@ -11,6 +11,10 @@ DOMAIN,dataflow.biliapi.com,REJECT
 DOMAIN-WILDCARD,*pcdn*.biliapi.net,REJECT
 AND,((DOMAIN-SUFFIX,chat.bilibili.com),(OR,((DOMAIN-KEYWORD,stun),(DOMAIN-KEYWORD,tracker)))),REJECT
 
+[URL Rewrite]
+# 避免播放详情接口通过 HTTPDNS 返回的 IP 直连，保留视频 CDN 和其他业务域名的解析
+^http:\/\/httpdns\.bilivideo\.com\/resolve\?(?:[^&#]*&)*host=(?:grpc\.biliapi\.net|app\.bilibili\.com)(?:&|$) - reject-dict
+
 [Map Local]
 # 广告专用 RPC：直接返回五字节空帧和完整响应头，避免依赖后续 Header Rewrite。
 ^https:\/\/(grpc\.biliapi\.net|app\.(bilibili\.com|biliapi\.net|biliapi\.com))\/bilibili\.app\.(view\.v1\.View\/(PlayPause|ViewEndPage)|viewunite\.v1\.View\/(ViewEndPage|PlayPause|FloorAdSearch))(?:\?[^#]*)?$ data-type=base64 data="AAAAAAA=" status-code=200 header="Content-Type:application/grpc|Content-Length:5|grpc-status:0"
