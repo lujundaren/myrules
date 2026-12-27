@@ -103,10 +103,12 @@ if (body) {
     }
 
     // 5. 首页推荐流与 Story 去广告
-    else if (url.includes('/x/v2/feed/index')) {
-      if (url.includes('/story')) {
+    else if (/\/x\/v2\/feed\/(index|coldstart|story|(?:second\/)?interest)(?:[?#]|$)/.test(url)) {
+      const path = url.split(/[?#]/)[0];
+      if (path.endsWith('/story')) {
         if (obj.data && Array.isArray(obj.data.items)) {
           obj.data.items = obj.data.items.filter(item => {
+            if (!item) return true;
             if (item.ad_info) return false;
             if (item.card_goto && /vertical_ad/i.test(item.card_goto)) return false;
             delete item.story_cart_icon;
@@ -118,10 +120,12 @@ if (body) {
       } else {
         if (obj.data && Array.isArray(obj.data.items)) {
           obj.data.items = obj.data.items.filter(item => {
+            if (!item) return true;
             if (item.banner_item) return false;
             if (item.ad_info) return false;
             if (item.card_type && /banner|cm/i.test(item.card_type)) return false;
-            if (item.card_goto && item.card_goto !== 'av') return false;
+            if (item.card_goto && /vertical_ad/i.test(item.card_goto)) return false;
+            if (path.endsWith('/index') && item.card_goto && item.card_goto !== 'av') return false;
             return true;
           });
         }
