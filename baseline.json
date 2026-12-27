@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-27 11:57:22 UTC",
+  "updated": "2026-12-27 12:27:01 UTC",
   "source_hashes": {
     "modules/AWAvenue_WeChat.sgmodule": "c25dd7ffa64a6b4a22b30718aeb0b2449f4e0cdae54b8a8298657de658733270",
     "modules/WeChatMiniPrograms.sgmodule": "f01fa07601d3d83a772dd2e054bc96366ba3a754b071dad61ee44326b3a34012",
@@ -9,7 +9,7 @@
     "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Shadowrocket/module/split/partT/Tencent.srmodule": "9dbddbcee12de7cdd5dc26425ef18d7a210779af081e7e373c8f2e6ece800688",
     "modules/XinYueClub.sgmodule": "e9c9e963fda26ce8075fab095f98bb9ad2439a4b60af909780faf40afccf6e27",
     "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Shadowrocket/module/split/partB/Binance.srmodule": "4572fee9b7accfb5753f3cf870ac0de395f0cadf8a63a1a39f8aa68467738025",
-    "modules/Bilibili.sgmodule": "bc725bfbe89e57a5f1eadcbd5b7c43d3b86ba3d1ea6e6eb5f6655c53a8cd8ede",
+    "modules/Bilibili.sgmodule": "163036c38ac94077137c297f7d1b10e3963b97663e3e21c0fa5dbb101803a36c",
     "modules/Xiaohongshu.sgmodule": "ab08d1bd5246787d76de04abb30b57b61d18cf10e48f8339bd08b37a1d20cb00",
     "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Shadowrocket/module/split/partZ/Zhihu.srmodule": "9589fcbf372da920831c3aba35fb0bdb2fa16ec1cb9469456b1432c72b7adab5",
     "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Shadowrocket/module/split/partW/WeiBo.srmodule": "05d07bbc613b006fc7311b1996e204a3d6cba1ef04d6c396994477c1aecc8328",

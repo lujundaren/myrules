@@ -1,5 +1,5 @@
 #!name=去广告规则增强版
-#!desc=每日自动合并 | 源 49 | MITM 160 | 脚本 37 | 2026-12-27 11:57:22 UTC
+#!desc=每日自动合并 | 源 49 | MITM 160 | 脚本 37 | 2026-12-27 12:27:01 UTC
 #!category=广告拦截
 #!author=lujundaren
 
@@ -1345,6 +1345,7 @@ AND,((DOMAIN,youtubei.googleapis.com), (PROTOCOL,UDP)),REJECT
 ^https?:\/\/((25[0-5]|2[0-4]\d|1\d{2}|[1-9]?\d)\.){3}(25[0-5]|2[0-4]\d|1\d{2}|[1-9]?\d)\/music\/common\/upload\/t_splash_info\/ - reject
 ^https:\/\/music\.y\.qq\.com\/maproxy\/getPbCompressAd - reject
 ^https?:\/\/djcapp\.game\.qq\.com\/daoju\/igw\/main\/?\?(?:[^&#]*&)*_service=welink\.ad(?:&[^#]*)?$ - reject-200
+^http:\/\/httpdns\.bilivideo\.com\/resolve\?(?:[^&#]*&)*host=(?:grpc\.biliapi\.net|app\.bilibili\.com)(?:&|$) - reject-dict
 ^https?:\/\/edith\.(?:xiaohongshu|rnote)\.com\/api\/sns\/v\d+\/system_service\/splash(?:[/?]|$) - reject-dict
 ^https:\/\/api\.zhihu\.com\/unlimited\/go\/my_card - reject
 ^https:\/\/api\.zhihu\.com\/ab\/api\/v1\/products\/zhihu\/platforms\/ios\/config - reject
