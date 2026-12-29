@@ -1,5 +1,9 @@
 {
-  "generated": "2026-12-29 02:23:32 UTC",
+  "upstream_versions": {
+    "fmz200/wool_scripts": "d9154b4564681bb5de175adf5b9b87dcb18362fe",
+    "VirgilClyne/GetSomeFries": "b4aa767bcbc4d39bea5b549a3277a00517891d1e"
+  },
+  "generated": "2026-12-29 04:56:16 UTC",
   "sources_ok": 49,
   "sources_total": 49,
   "mitm_hosts": [
@@ -170,7 +174,7 @@
       "host": "raw.githubusercontent.com"
     },
     {
-      "url": "https://raw.githubusercontent.com/lujundaren/myrules/main/scripts/bilibili.js?v=20261227",
+      "url": "https://raw.githubusercontent.com/lujundaren/myrules/d30e68bf7a1c984ab3342c3a079bdcecd3cf48ca/scripts/bilibili.js",
       "host": "raw.githubusercontent.com"
     },
     {
@@ -178,11 +182,11 @@
       "host": "raw.githubusercontent.com"
     },
     {
-      "url": "https://raw.githubusercontent.com/lujundaren/myrules/main/scripts/bilibili.protobuf.response.js?v=20261212",
+      "url": "https://raw.githubusercontent.com/lujundaren/myrules/ec9d125b38c2e2f4fae1675c5e1448569869d762/scripts/bilibili.protobuf.response.js",
       "host": "raw.githubusercontent.com"
     },
     {
-      "url": "https://raw.githubusercontent.com/lujundaren/myrules/main/scripts/xiaohongshu-ads.js",
+      "url": "https://raw.githubusercontent.com/lujundaren/myrules/51be5116a6e4c48801a7677da1cc66b8ff7ea3a1/scripts/xiaohongshu-ads.js",
       "host": "raw.githubusercontent.com"
     },
     {
@@ -222,11 +226,11 @@
       "host": "raw.githubusercontent.com"
     },
     {
-      "url": "https://raw.githubusercontent.com/lujundaren/myrules/main/scripts/quark-ads.js",
+      "url": "https://raw.githubusercontent.com/lujundaren/myrules/432af940194b75fe8cf25cb2c6414f512843aecd/scripts/quark-ads.js",
       "host": "raw.githubusercontent.com"
     },
     {
-      "url": "https://raw.githubusercontent.com/lujundaren/myrules/main/scripts/baidu-netdisk.js",
+      "url": "https://raw.githubusercontent.com/lujundaren/myrules/432af940194b75fe8cf25cb2c6414f512843aecd/scripts/baidu-netdisk.js",
       "host": "raw.githubusercontent.com"
     },
     {
@@ -246,7 +250,7 @@
       "host": "raw.githubusercontent.com"
     },
     {
-      "url": "https://raw.githubusercontent.com/lujundaren/myrules/main/scripts/railway12306.js",
+      "url": "https://raw.githubusercontent.com/lujundaren/myrules/432af940194b75fe8cf25cb2c6414f512843aecd/scripts/railway12306.js",
       "host": "raw.githubusercontent.com"
     },
     {
@@ -254,15 +258,15 @@
       "host": "raw.githubusercontent.com"
     },
     {
-      "url": "https://raw.githubusercontent.com/lujundaren/myrules/main/scripts/moji.js",
+      "url": "https://raw.githubusercontent.com/lujundaren/myrules/29e7fb5ba8237abf81f6863de9d0c2de23642115/scripts/moji.js",
       "host": "raw.githubusercontent.com"
     },
     {
-      "url": "https://raw.githubusercontent.com/lujundaren/myrules/main/scripts/mcd-ad-response.js",
+      "url": "https://raw.githubusercontent.com/lujundaren/myrules/9b45ce4b85b1d03619b20a7be19a761587f568c5/scripts/mcd-ad-response.js",
       "host": "raw.githubusercontent.com"
     },
     {
-      "url": "https://raw.githubusercontent.com/lujundaren/myrules/main/scripts/taobao-flash.js",
+      "url": "https://raw.githubusercontent.com/lujundaren/myrules/8d3638e1f92ab3fc2ac428f693ed884dd7954582/scripts/taobao-flash.js",
       "host": "raw.githubusercontent.com"
     },
     {
@@ -270,19 +274,19 @@
       "host": "raw.githubusercontent.com"
     },
     {
-      "url": "https://raw.githubusercontent.com/lujundaren/myrules/main/scripts/cmcc-start-ads.js",
+      "url": "https://raw.githubusercontent.com/lujundaren/myrules/af204c832476e6223cb0b76c4e518b5459245d3f/scripts/cmcc-start-ads.js",
       "host": "raw.githubusercontent.com"
     },
     {
-      "url": "https://raw.githubusercontent.com/lujundaren/myrules/main/scripts/jd.js",
+      "url": "https://raw.githubusercontent.com/lujundaren/myrules/51be5116a6e4c48801a7677da1cc66b8ff7ea3a1/scripts/jd.js",
       "host": "raw.githubusercontent.com"
     },
     {
-      "url": "https://raw.githubusercontent.com/lujundaren/myrules/main/scripts/taobao-splash.js",
+      "url": "https://raw.githubusercontent.com/lujundaren/myrules/51be5116a6e4c48801a7677da1cc66b8ff7ea3a1/scripts/taobao-splash.js",
       "host": "raw.githubusercontent.com"
     },
     {
-      "url": "https://raw.githubusercontent.com/lujundaren/myrules/main/scripts/pinduoduo.js",
+      "url": "https://raw.githubusercontent.com/lujundaren/myrules/51be5116a6e4c48801a7677da1cc66b8ff7ea3a1/scripts/pinduoduo.js",
       "host": "raw.githubusercontent.com"
     },
     {
