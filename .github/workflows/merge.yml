@@ -2,8 +2,8 @@ name: merge-adblock
 
 on:
   schedule:
-    # 每天 19:17 UTC（北京时间 03:17），避开整点 GitHub Actions 拥堵
-    - cron: "17 19 * * *"
+    # 每天 16:37 UTC（北京时间次日 00:37），避开整点 GitHub Actions 拥堵
+    - cron: "37 16 * * *"
   workflow_dispatch: {}
   push:
     branches:

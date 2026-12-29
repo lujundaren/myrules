@@ -8,6 +8,7 @@
 4. 记录源与脚本的变更日志至 security-report.txt，源或脚本缺失时停止发布；
 5. 去重并自动合并输出至 dist/merged.sgmodule 与 dist/manifest.json。
 """
+from pathlib import Path
 import hashlib
 import json
 import os
@@ -15,6 +16,7 @@ import random
 import re
 import urllib.error
 import sys
+import subprocess
 import time
 import urllib.parse
 import urllib.request
@@ -48,7 +50,7 @@ def fetch(url, retries=5, binary=False):
             req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
             with urllib.request.urlopen(req, timeout=10) as r:
                 data = r.read()
-                return data if binary else data.decode("utf-8", "replace")
+                return data if binary else data.decode("utf-8")
         except Exception as e:  # noqa: BLE001
             last = e
             if isinstance(e, urllib.error.HTTPError) and e.code not in (408, 429) and e.code < 500:
@@ -194,23 +196,50 @@ def write_report(notes, ok, total):
         f.write("\n".join(lines) + "\n")
 
 
-def main():
-    # 前置同步：自动拉取最新的 AdGuard 全平台通用规则并刷新精细化模块
-    adguard_generator = os.path.join(ROOT, "tools", "generate_adguard_module.py")
-    if os.path.exists(adguard_generator):
-        try:
-            print("正在前置同步 AdGuard 官方全平台规则...")
-            import subprocess
-            subprocess.run([sys.executable, adguard_generator], check=True, timeout=120)
-        except Exception as e:  # noqa: BLE001
-            print(f"WARN: AdGuard 前置同步跳过或失败: {e}", file=sys.stderr)
+def upstream_versions(urls):
+    """同一仓库的模块共享一个提交，避免构建期间分支移动。"""
+    versions = {}
+    for url in urls:
+        match = re.match(r"^https://raw\.githubusercontent\.com/([\w.-]+/[\w.-]+)/main/", url)
+        if not match or match[1] in versions:
+            continue
+        repo = match[1]
+        result = subprocess.check_output(
+            ["git", "ls-remote", "--exit-code", f"https://github.com/{repo}.git", "refs/heads/main"],
+            text=True, timeout=30,
+        )
+        revision = result.split()[0]
+        if not re.fullmatch(r"[0-9a-f]{40}", revision):
+            raise ValueError(f"无效上游版本 {repo}")
+        versions[repo] = revision
+    return versions
 
+
+def pin_local_script(line):
+    """使用脚本最后一次变更的提交，避免每日合并导致脚本缓存失效。"""
+    prefix = "https://raw.githubusercontent.com/lujundaren/myrules/"
+    for url in extract_script_paths([line]):
+        if not url.startswith(prefix + "main/scripts/"):
+            continue
+        path = urllib.parse.urlsplit(url).path.split("/main/", 1)[1]
+        revision = subprocess.check_output(
+            ["git", "log", "-1", "--format=%H", "--", path], cwd=ROOT, text=True,
+        ).strip()
+        if not revision or subprocess.check_output(
+                ["git", "show", f"{revision}:{path}"], cwd=ROOT) != Path(ROOT, path).read_bytes():
+            raise ValueError(f"脚本与提交不一致 {path}")
+        line = line.replace(url, prefix + revision + "/" + path)
+    return line
+
+
+def main():
     with open(SOURCES_FILE, encoding="utf-8") as f:
         urls = [l.strip() for l in f if l.strip() and not l.startswith("#")]
 
     if not urls or len(set(urls)) != len(urls):
         sys.exit("ERROR: 源列表为空或存在重复地址")
 
+    versions = upstream_versions(urls)
     buckets, seen = OrderedDict(), {}
     mitm_hosts = []
     enable_h2 = False
@@ -222,7 +251,10 @@ def main():
     def load_one_source(u):
         try:
             if u.startswith(("http://", "https://")):
-                t = fetch(u)
+                url = u
+                for repo, revision in versions.items():
+                    url = url.replace(f"/{repo}/main/", f"/{repo}/{revision}/")
+                t = fetch(url)
             else:
                 local_path = os.path.join(ROOT, u) if not os.path.isabs(u) else u
                 with open(local_path, encoding="utf-8") as f:
@@ -254,6 +286,7 @@ def main():
                     enable_h2 = True
                 continue
             if name.lower() == "script":
+                lines = [pin_local_script(line) for line in lines]
                 script_urls += extract_script_paths(lines)
             buckets.setdefault(name, [])
             seen.setdefault(name, set())
@@ -276,14 +309,13 @@ def main():
     def load_one_script(su):
         entry = {"url": su, "host": host_of(su)}
         try:
-            if "lujundaren/myrules/main/scripts/" in su:
-                rel = urllib.parse.urlsplit(su).path.split("lujundaren/myrules/main/")[1]
-                local_f = os.path.join(ROOT, rel)
-                if os.path.exists(local_f):
-                    with open(local_f, encoding="utf-8") as f:
-                        body = f.read()
-                else:
-                    body = fetch(su)
+            local = re.fullmatch(
+                r"https://raw.githubusercontent.com/lujundaren/myrules/([0-9a-f]{40})/(scripts/[^?]+)", su
+            )
+            if local:
+                body = subprocess.check_output(
+                    ["git", "show", f"{local[1]}:{local[2]}"], cwd=ROOT
+                ).decode("utf-8")
             else:
                 body = fetch(su)
             if not body.strip() or body.lstrip().lower().startswith(("<html", "<!doctype html")):
@@ -311,6 +343,10 @@ def main():
     baseline = load_baseline()
     notes = diff_notes(baseline, source_hashes, script_index)
     write_report(notes, ok, len(urls))
+    if buckets.get("Rule", []).count("DOMAIN-WILDCARD,*pcdn*.biliapi.net,REJECT") != 1:
+        sys.exit("PCDN 规则缺失")
+    if not enable_h2 or "grpc.biliapi.net" not in mitm_hosts:
+        sys.exit("哔哩哔哩 HTTP/2 解密配置缺失")
 
     # ── 生成最终模块产物 ──
     ordered = [s for s in PREFERRED_ORDER if s in buckets]
@@ -341,6 +377,7 @@ def main():
         f.write("\n".join(out))
     with open(MANIFEST, "w", encoding="utf-8") as f:
         json.dump({
+            "upstream_versions": versions,
             "generated": ts + " UTC",
             "sources_ok": ok, "sources_total": len(urls),
             "mitm_hosts": mitm_hosts,
