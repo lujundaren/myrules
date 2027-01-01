@@ -3,7 +3,7 @@
     "fmz200/wool_scripts": "20ffaf000b6b452db93423a4ae25b9aea929d5d5",
     "VirgilClyne/GetSomeFries": "b4aa767bcbc4d39bea5b549a3277a00517891d1e"
   },
-  "generated": "2026-12-31 22:07:15 UTC",
+  "generated": "2027-01-01 07:15:28 UTC",
   "sources_ok": 49,
   "sources_total": 49,
   "mitm_hosts": [
@@ -175,7 +175,7 @@
       "host": "raw.githubusercontent.com"
     },
     {
-      "url": "https://raw.githubusercontent.com/lujundaren/myrules/d30e68bf7a1c984ab3342c3a079bdcecd3cf48ca/scripts/bilibili.js",
+      "url": "https://raw.githubusercontent.com/lujundaren/myrules/bf8bd56d7a2cadba55ad72f68dc3d1b08a221e28/scripts/bilibili.js",
       "host": "raw.githubusercontent.com"
     },
     {
