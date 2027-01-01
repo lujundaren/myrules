@@ -81,22 +81,19 @@ if (body) {
     // 4. 开屏广告秒跳
     else if (url.includes('/x/v2/splash/')) {
       if (obj.data) {
-        const _showType = typeof obj.data.show;
-        delete obj.data.show;
-        delete obj.data.event_list;
-        delete obj.data.preload;
-        delete obj.data.account;
-        obj.data.show = (_showType === 'boolean') ? false : ((_showType === 'number') ? 0 : []);
-        obj.data.event_list = [];
-        obj.data.max_time = 0;
-        obj.data.min_interval = 31536000;
-        obj.data.pull_interval = 31536000;
-        if (Array.isArray(obj.data.list)) {
-          for (let item of obj.data.list) {
-            item.duration = 0;
-            item.enable_pre_download = false;
-            item.begin_time = 2208960000;
-            item.end_time = 2209046399;
+        const data = obj.data;
+        const showType = typeof data.show;
+        data.show = showType === 'boolean' ? false : showType === 'number' ? 0 : [];
+        data.event_list = [];
+        data.max_time = 0;
+        delete data.preload;
+        delete data.account;
+        // 用空列表刷新客户端素材缓存，沿用服务端的轮询间隔。
+        if (Array.isArray(data)) data.length = 0;
+        else {
+          data.list = [];
+          for (const key of ['brand_list', 'splash_list', 'show_list']) {
+            if (Array.isArray(data[key])) data[key] = [];
           }
         }
       }
